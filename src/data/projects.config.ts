@@ -8,7 +8,7 @@ const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
     languages: ['Rust', 'Python', 'C'],
     about: [
       'Microsoft built a database called FASTER. This one is faster: 259 million operations a second while syncing to disk every 5 ms, twice what FASTER does with saving switched off. When both have to save, the lead is 3.4×.',
-      'It has been through more than 11,000 power cuts in a virtual machine, with writes dropped and torn in flight, and has never lost one it confirmed.',
+      'The engine underneath is kiban-pocket, a crate of its own: 317 million a second with nothing to save, 2.5 times FASTER. The whole database has been through more than 11,000 power cuts in a virtual machine and has never lost a write it confirmed.',
       'It is also a long-term memory for AI agents. One call searches meaning, words, connections and time, and finds more of the right answers than vector search or hybrid RAG. When a fact changes it keeps the old one, so an agent can ask what was true in March.',
       'Deep in hyperbolic space, where ordinary quantization finds 9–13% of the nearest neighbours in clustered data, its MobiusConeIndex finds 99.9–100%, up to 63 times faster.',
     ],
@@ -19,6 +19,13 @@ const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
         result: '259M ops/s',
         versus: 'FASTER 75M',
         baseline: null, delta: null, source: 'README.md, In memory',
+      },
+      {
+        label: 'kiban-pocket on its own',
+        conditions: 'Same workload, nothing saved',
+        result: '317M ops/s',
+        versus: 'FASTER 128M',
+        baseline: null, delta: null, source: 'README.md, In memory, nothing saved',
       },
       {
         label: 'Data larger than memory',
@@ -150,6 +157,7 @@ export const projectsConfig: {
     'kiban-omega': [
       { label: 'crates.io', url: 'https://crates.io/crates/kiban-omega' },
       { label: 'PyPI', url: 'https://pypi.org/project/kiban-omega/' },
+      { label: 'kiban-pocket', url: 'https://crates.io/crates/kiban-pocket' },
     ],
     konto: [{ label: 'npm', url: 'https://www.npmjs.com/package/@konto-ledger/core' }],
   },
