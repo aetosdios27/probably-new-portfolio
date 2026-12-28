@@ -155,6 +155,7 @@ export const projectsConfig: {
   selected: ['kiban-omega', 'kiban', 'kurogane', 'styx', 'konto', 'scribe', 'webnotes'],
   // Deployed sites, found through each repo's homepage field or its separate website repo.
   sites: {
+    'kiban-omega': 'https://kiban-omega.vercel.app',
     kiban: 'https://kiban-website.vercel.app',
     scribe: 'https://scribeit.dev',
     webnotes: 'https://web-notes-lyart.vercel.app',
