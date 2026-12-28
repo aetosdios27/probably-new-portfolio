@@ -10,7 +10,7 @@ const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
       'Microsoft built a database called FASTER. This one is faster: 259 million operations a second while syncing to disk every 5 ms, twice what FASTER does with saving switched off. When both have to save, the lead is 3.4×.',
       'It has been through more than 11,000 power cuts in a virtual machine, with writes dropped and torn in flight, and has never lost one it confirmed.',
       'It is also a long-term memory for AI agents. One call searches meaning, words, connections and time, and finds more of the right answers than vector search or hybrid RAG. When a fact changes it keeps the old one, so an agent can ask what was true in March.',
-      'Deep in hyperbolic space, where ordinary quantization finds 9–13% of the nearest neighbours, its MobiusConeIndex finds 99.9–100%, up to 63 times faster.',
+      'Deep in hyperbolic space, where ordinary quantization finds 9–13% of the nearest neighbours in clustered data, its MobiusConeIndex finds 99.9–100%, up to 63 times faster.',
     ],
     benchmarks: [
       {
@@ -23,8 +23,8 @@ const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
       {
         label: 'Data larger than memory',
         conditions: '4.3 GB in 1 GB of RAM, half writes',
-        result: '1.4–1.5×',
-        versus: 'tuned RocksDB',
+        result: '292K ops/s',
+        versus: 'RocksDB 214K',
         baseline: null, delta: null, source: 'README.md, Larger than memory',
       },
       {
@@ -35,7 +35,7 @@ const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
       },
       {
         label: 'Deep hyperbolic recall@10',
-        conditions: '100K synthetic vectors, 8 µs each',
+        conditions: '100K synthetic vectors in clusters',
         result: '99.9–100%',
         versus: '2-bit codes 9–13%',
         baseline: null, delta: null, source: 'BENCHMARKS.md, Hyperbolic Search in Local Frames',
@@ -55,8 +55,8 @@ const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
         baseline: null, delta: null, source: 'README.md, How it compares',
       },
       {
-        label: 'Memory over long chats',
-        conditions: '100 LongMemEval-style questions',
+        label: 'Finding memories in long chats',
+        conditions: 'LongMemEval format, Macro@5',
         result: '89%',
         versus: 'exact search 72%',
         baseline: null, delta: null, source: 'BENCHMARKS.md, V4, nomic-embed-text, Macro@5',
