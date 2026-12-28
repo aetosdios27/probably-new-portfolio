@@ -2,7 +2,7 @@ import { describe, it as test } from "node:test";
 import assert from "node:assert/strict";
 import { fetchOpenSourceHistory } from "./open-source-github";
 
-function pr(repository = "facebook/rocksdb", number = 1, ownerType = "Organization") {
+function pr(repository = "meta/rocksdb", number = 1, ownerType = "Organization") {
   return {
     title: "fix: a specific change", url: `https://github.com/${repository}/pull/${number}`,
     number, state: "MERGED", updatedAt: "2026-10-01T00:00:00Z", isDraft: false,
@@ -46,17 +46,17 @@ describe("authored contribution refresh", () => {
   });
 
   test("only returns public, curated contributions, including new repos at approved orgs", async () => {
-    const privatePR = pr("facebook/private-repo", 2);
+    const privatePR = pr("meta/private-repo", 2);
     privatePR.repository.isPrivate = true;
     const result = await fetchOpenSourceHistory({ token: "test-token", fetcher: fetchPages([page([
       pr("friend/tiny-repo", 3), privatePR, pr("new-startup/demo", 4),
-      pr("aetosdios27/own", 5, "User"), pr("facebook/new-public-repo", 6),
+      pr("aetosdios27/own", 5, "User"), pr("meta/new-public-repo", 6),
     ])]) });
-    assert.deepEqual(result.map(item => item.html_url), ["https://github.com/facebook/new-public-repo/pull/6"]);
+    assert.deepEqual(result.map(item => item.html_url), ["https://github.com/meta/new-public-repo/pull/6"]);
   });
 
   test("applies merged priority after the complete history, not the first six open PRs", async () => {
-    const open = Array.from({ length: 6 }, (_, i) => ({ ...pr(`facebook/repo-${i}`, i + 1), state: "OPEN", mergedAt: null }));
+    const open = Array.from({ length: 6 }, (_, i) => ({ ...pr(`meta/repo-${i}`, i + 1), state: "OPEN", mergedAt: null }));
     const result = await fetchOpenSourceHistory({ token: "test-token", fetcher: fetchPages([
       page(open, "page-2"), page([pr("zed-industries/zed", 99)]),
     ]) });
@@ -74,7 +74,7 @@ describe("authored contribution refresh", () => {
   });
 
   test("stops only when older pages cannot change seven merged winners", async () => {
-    const winners = Array.from({ length: 7 }, (_, i) => pr(`facebook/repo-${i}`, i + 1));
+    const winners = Array.from({ length: 7 }, (_, i) => pr(`meta/repo-${i}`, i + 1));
     const boundary = { ...pr("unapproved-org/old-repo", 20), updatedAt: "2026-08-01T00:00:00Z", mergedAt: "2026-07-01T00:00:00Z" };
     const result = await fetchOpenSourceHistory({ token: "test-token", fetcher: fetchPages([page([...winners, boundary], "older-page")]) });
     assert.equal(result.length, 7);
@@ -91,7 +91,7 @@ describe("authored contribution refresh", () => {
     for (const response of [page([]), page([pr("friend/demo")]), {},
       { ...page([pr()]), errors: [{ message: "partial result" }] },
       page([{ ...pr(), updatedAt: "invalid-date" }]),
-      page([{ ...pr(), url: "https://example.com/facebook/rocksdb/pull/1" }]),
+      page([{ ...pr(), url: "https://example.com/meta/rocksdb/pull/1" }]),
       page([{ ...pr(), repository: { owner: {} } }]),
       page([null]),
     ]) {

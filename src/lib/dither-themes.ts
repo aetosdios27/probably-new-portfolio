@@ -8,6 +8,8 @@ export type DitherTheme = {
   mode: DitherMode;
   /** The pattern colour. Dimmed and dithered, so it can be darker than text could be. */
   color: string;
+  /** The pattern on paper. Derived from `color`; set it when that would clip to another hue, as orange does to red. */
+  ink?: string;
   /** The same hue made readable as small text; it becomes the page's --accent. */
   text: string;
   speed: number;
@@ -28,10 +30,11 @@ export const PAGE_DITHERS = {
 
 // Pattern and hue follow each project's own site where it has one: Kiban's yellow
 // and its levelled ASCII pyramid, Scribe's electric blue and halftone globe, WebNotes'
-// slate app. Konto has no site, so it takes a ledger grid in green. Styx and Kurogane
+// slate app. kiban-omega's logo is a halftone Ω in signal orange, so its field is set in
+// small ones. Konto has no site, so it takes a ledger grid in green. Styx and Kurogane
 // have none either and use palette hues. Anything else falls back to a hashed accent.
 const PROJECT_DITHERS: Record<string, Partial<DitherTheme>> = {
-  "kiban-omega": { mode: "lines", color: "#f5c247", frequency: 2.8, speed: 0.06 },
+  "kiban-omega": { mode: "omega", color: "#ff4719", ink: "#c8430f", text: "#f7966b", frequency: 2.4 },
   kiban: { mode: "lines", color: "#f5d547", frequency: 2.2 },
   kurogane: { mode: "bayer", color: APRICOT, mouseEffect: "ripple" },
   styx: { mode: "bayer", color: CYAN, frequency: 4.5, speed: 0.07 },

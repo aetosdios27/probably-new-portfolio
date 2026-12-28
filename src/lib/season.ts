@@ -1,12 +1,12 @@
-// The pond keeps the six seasons of the Indian calendar (the ritus), each about two months long and
-// turning mid-month. It follows the date in India, so every visitor sees the season where the site
-// was written rather than their own.
+// The pond keeps six seasons, turning mid-month. Four run two months; pre-winter is a single month, so
+// that winter's ice and snow are up from 15 December, when people expect them, until mid-March. It
+// follows the date in India, so every visitor sees the season where the site was written.
 
 export const SEASONS = ["spring", "summer", "monsoon", "autumn", "prewinter", "winter"] as const;
 export type Season = (typeof SEASONS)[number];
 
 /** Month (1-12) in which each season begins, on TURN_DAY. */
-const STARTS: Record<Season, number> = { spring: 3, summer: 5, monsoon: 7, autumn: 9, prewinter: 11, winter: 1 };
+const STARTS: Record<Season, number> = { spring: 3, summer: 5, monsoon: 7, autumn: 9, prewinter: 11, winter: 12 };
 const TURN_DAY = 15;
 /** Days on either side of a turn over which one season gives way to the next. */
 const BLEND_DAYS = 10;
@@ -19,9 +19,9 @@ export function isSeason(value: unknown): value is Season {
 
 /** Pure calendar rule shared with the boot script: the season of a month (1-12) and day. */
 export function seasonOf(month: number, day: number): Season {
-  const index = Math.floor(((month + 9) % 12) / 2);
-  const started = month % 2 === 1 ? day >= TURN_DAY : true;
-  return SEASONS[started ? index : (index + 5) % 6];
+  // Whole months since 15 March, the start of spring. The ninth begins on 15 December.
+  const months = (month + (day >= TURN_DAY ? 9 : 8)) % 12;
+  return SEASONS[months >= 9 ? 5 : Math.floor(months / 2)];
 }
 
 /**
@@ -40,7 +40,8 @@ export function seasonAt(date: Date): SeasonMoment {
   const startMonth = STARTS[season];
   let began = Date.UTC(year, startMonth - 1, TURN_DAY);
   if (began > india.getTime()) began = Date.UTC(year - 1, startMonth - 1, TURN_DAY);
-  const ends = Date.UTC(new Date(began).getUTCFullYear(), new Date(began).getUTCMonth() + 2, TURN_DAY);
+  const endMonth = STARTS[SEASONS[(index + 1) % 6]];
+  const ends = Date.UTC(new Date(began).getUTCFullYear() + (endMonth < startMonth ? 1 : 0), endMonth - 1, TURN_DAY);
   const sinceStart = (india.getTime() - began) / DAY_MS;
   const untilEnd = (ends - india.getTime()) / DAY_MS;
   if (untilEnd < BLEND_DAYS) return { season, toward: SEASONS[(index + 1) % 6], blend: 0.5 * (1 - untilEnd / BLEND_DAYS) };

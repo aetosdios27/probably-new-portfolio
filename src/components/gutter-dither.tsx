@@ -18,7 +18,7 @@ export function GutterDither({ theme }: { theme: DitherTheme }) {
   const light = useSyncExternalStore(onThemeChange, () => currentTheme() === "light", () => false);
   const shared = {
     ditherMode: theme.mode,
-    waveColor: light ? atLightness(theme.color, INK_LIGHTNESS, INK_CHROMA) : theme.color,
+    waveColor: light ? theme.ink ?? atLightness(theme.color, INK_LIGHTNESS, INK_CHROMA) : theme.color,
     backgroundColor: "transparent",
     waveSpeed: theme.speed,
     waveAmplitude: theme.amplitude,

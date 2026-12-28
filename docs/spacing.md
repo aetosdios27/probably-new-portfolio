@@ -27,6 +27,8 @@ Keep whitespace outside the composition generous while preserving proximity with
 
 Page framing is separate from content spacing. The shared `.page-shell` must fill at least the visible viewport, with a flexible main region and a footer that stays at the bottom on short pages. On longer pages, the footer follows the complete content in normal document flow. Its existing margin supplies a minimum separation from the prose; the shell absorbs additional available space. Do not use fixed positioning, hard-coded footer offsets, or expanded paragraph gaps to achieve this.
 
+A benchmark row is a pair of two-line blocks: label over its conditions on the left, result over the rival’s score on the right, 20px lines, 8px above and below, a hairline between rows. It keeps both columns on mobile, so each line must fit beside its opposite at 375px.
+
 ## Research grounding
 
 - [NN/g: Proximity Principle in Visual Design](https://www.nngroup.com/articles/gestalt-proximity/): closer elements read as a group; larger whitespace separates groups. This informs the relationship between paragraph and section gaps, not their exact numeric values.

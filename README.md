@@ -31,7 +31,8 @@ Inter Tight is self-hosted through `next/font/local`. The variable font and its 
 
 ## Content
 
-- `src/content/portfolio.ts`: identity, the homepage highlight shortlist (`highlightProjects`), and the editorial open-source descriptions (`openSource`, read by `src/lib/open-source.ts`). Contact links are not here; they live in the `CONTACT` object in `src/components/socials-dock.tsx`.
+- `src/content/portfolio.ts`: identity, the homepage highlight shortlist (`highlightProjects`), and one plain sentence per pull request on what it changed (`openSource`, read by `src/lib/open-source.ts`; number, status and date come from GitHub). Contact links are not here; they live in the `CONTACT` object in `src/components/socials-dock.tsx`.
+- `src/data/projects.config.ts`: the project shortlist and its copy, benchmarks and package links. What is not overridden there is read from each project’s README by `src/lib/playground/extract.ts`.
 - `src/lib/open-source-policy.ts`: qualifying organization allowlist, merged-first selection, one-PR-per-repository limit, and newest-first ordering.
 - `src/lib/open-source.ts`: server-only authored-PR feed, cached after validation and refreshed hourly on visits. It traverses the public authored history with GraphQL cursors, then applies the curated policy; adding PRs to an approved organization requires no code changes. New organizations must be approved in `src/lib/open-source-policy.ts`. `GITHUB_TOKEN` is required for live GraphQL refreshes and must stay server-only. Failed, partial, empty, or timed-out refreshes cannot replace a good cached result. With no cached result, the site uses `src/content/open-source-snapshot.json`.
 - `src/content/open-source-snapshot.json`: verified API snapshot used if GitHub is unavailable or rate limited. Both live data and fallback use the same filtering policy. Add qualifying organizations deliberately, with a matching local logo asset under `public/images/organizations`.
@@ -40,7 +41,7 @@ Inter Tight is self-hosted through `next/font/local`. The variable font and its 
 - `public/resume.pdf`: supplied downloadable résumé. No page links to it at present, since the socials dock does not list a résumé entry.
 - `public/images/avatar.jpg`: the real GitHub avatar.
 
-Public repository descriptions/READMEs, the supplied résumé, and explicit user copy ground project descriptions. PR statuses were checked on 2026-10-01. Raijin’s descriptor follows the supplied third-pass brief; the booking URL is unset until supplied. About copy is a first-pass draft. Dispatches has an honest empty state with no publishing infrastructure.
+Public repository descriptions/READMEs, the supplied résumé, and explicit user copy ground project descriptions. PR statuses were checked on 2026-12-28. Raijin’s descriptor follows the supplied third-pass brief; the booking URL is unset until supplied. About copy is a first-pass draft. Dispatches has an honest empty state with no publishing infrastructure.
 
 Navigation uses the compact top header on Playground and Dispatches; the personal homepage omits it per the wireframe. The socials dock (`src/components/socials-dock.tsx`) floats on every route, showing the contact links and a Back button on non-home routes. Its contact destinations live in the `CONTACT` object in that file. No project previews, diagrams, or hover-media systems are included.
 

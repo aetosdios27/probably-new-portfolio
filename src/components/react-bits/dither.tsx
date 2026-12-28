@@ -3,7 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 
 export type DitherColor = string | [number, number, number];
-export type DitherMode = 'bayer' | 'bayer4' | 'bayer2' | 'halftone' | 'lines' | 'crosshatch' | 'noise' | 'none';
+export type DitherMode = 'bayer' | 'bayer4' | 'bayer2' | 'halftone' | 'lines' | 'crosshatch' | 'noise' | 'none' | 'omega';
 export type DitherMouseEffect = 'erase' | 'reveal' | 'ripple';
 
 export interface DitherProps {
@@ -70,8 +70,28 @@ const MODES: Record<string, number> = {
   lines: 4,
   crosshatch: 5,
   noise: 6,
-  none: 7
+  none: 7,
+  omega: 8
 };
+
+// The Ω of kiban-omega's logo as a threshold tile. The crown lights first and the feet last, all
+// within a narrow band, so a rising field shows whole letters rather than rows of dashes. The hollow
+// stays dark longest and the letter still reads when full. 1 is first and 9 last among the letter's
+// own cells; `.` is the ground and `o` the hollow.
+const OMEGA = [
+  '...111...',
+  '.22ooo22.',
+  '.3ooooo3.',
+  '.4ooooo4.',
+  '.5ooooo5.',
+  '..6ooo6..',
+  '...7o7...',
+  '.999.999.',
+  '.........'
+];
+const omegaTile = [...OMEGA].reverse().flatMap(row => [...row].map(cell =>
+  (cell === 'o' ? 0 : cell === '.' ? 0.05 : 0.98 - (Number(cell) - 1) * 0.012).toFixed(3)
+));
 const EFFECTS: Record<string, number> = { erase: 0, reveal: 1, ripple: 2 };
 const MAX_TRAIL = 16;
 const MAX_RIPPLES = 4;
@@ -236,6 +256,8 @@ const float bayer4[16] = float[16](
   15.0 / 16.0, 7.0 / 16.0, 13.0 / 16.0, 5.0 / 16.0
 );
 
+const float omega[${omegaTile.length}] = float[${omegaTile.length}](${omegaTile.join(', ')});
+
 const float bayer2[4] = float[4](0.0 / 4.0, 2.0 / 4.0, 3.0 / 4.0, 1.0 / 4.0);
 
 float threshold(vec2 cell) {
@@ -264,6 +286,12 @@ float threshold(vec2 cell) {
   }
   if (uMode == 7) {
     return 0.25;
+  }
+  if (uMode == 8) {
+    // Every other row steps aside by half a letter, the packing of the logo's own dots.
+    float row = floor(cell.y / 9.0);
+    ivec2 c = ivec2(mod(vec2(cell.x + mod(row, 2.0) * 5.0, cell.y), 9.0));
+    return omega[c.y * 9 + c.x];
   }
   ivec2 c = ivec2(mod(cell, 8.0));
   return bayer8[c.y * 8 + c.x];

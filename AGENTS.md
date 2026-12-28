@@ -20,6 +20,10 @@ Read `docs/motion.md` before adding or changing animations. Use the shared motio
 
 Use `EditorialLink` and `LinkLabel` from `src/components/editorial-link.tsx` for ordinary content links. The default is a subtle dashed underline at rest, a solid swipe that grows and retracts from the same left origin, and a northeast arrow visible only on hover or keyboard focus. Share this behavior rather than inventing a new effect per section. Back links (a label that already starts with ←, or "Back to…") pass `arrow={false}` to `LinkLabel`: the northeast arrow means "leaves this page" and contradicts a back arrow. Preserve reduced motion, immediate keyboard focus, stable hit areas, and interruption. Compact navigation and the intentionally bespoke Playground word retain their established treatments; do not spread pixelation or multicolor trails to other links.
 
+## Project copy
+
+Sell the work. Open with the biggest win in words someone outside the field gets, and never hedge or apologise for it ("it is young", "not production-ready"). Every number is checked against the project's own repository; keep it short and airy, two to four paragraphs of two or three lines, never resume bullets. Copy lives in `src/data/projects.config.ts`. A benchmark row is a short `label`, its `conditions`, one `result`, and the rival's score in `versus`; if a value wraps on a 375px screen, it is too long.
+
 ## Open-source feed
 
 Qualifying organizations are explicitly curated in `src/lib/open-source-policy.ts`; never expand this feed to all personal/friend/startup PRs or use activity volume as a quality signal. Display at most seven contributions, one per repository, selecting merged first and at most one open PR, then sort the selected list newest first. GitHub data is fetched only on the server and revalidated hourly. Keep credentials out of client code and use the verified snapshot if the API is unavailable.

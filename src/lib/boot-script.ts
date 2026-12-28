@@ -13,8 +13,8 @@ export const BOOT_SCRIPT = `(function(){var d=document.documentElement,q=new URL
 var t=q.get("theme");if(t!=="light"&&t!=="dark"){try{t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}}
 if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
 d.dataset.theme=t;
-var s=q.get("season");if(S.indexOf(s)<0){var n=new Date(Date.now()+19800000),m=n.getUTCMonth()+1,i=Math.floor((m+9)%12/2);
-s=S[m%2===0||n.getUTCDate()>=15?i:(i+5)%6]}
+var s=q.get("season");if(S.indexOf(s)<0){var n=new Date(Date.now()+19800000),k=(n.getUTCMonth()+(n.getUTCDate()>=15?10:9))%12;
+s=S[k>=9?5:Math.floor(k/2)]}
 d.dataset.season=s;
 var m=q.get("mode");if(m!=="ai"&&m!=="site"){try{m=localStorage.getItem(${JSON.stringify(MODE_STORAGE_KEY)})}catch(e){}}
 d.dataset.mode=m==="ai"?"ai":"site"})()`;

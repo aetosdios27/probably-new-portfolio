@@ -15,6 +15,7 @@
 .colors {
   position: relative;
   isolation: isolate;
+  max-width: 100%;
   gap: 2px !important;
   padding: 0 var(--space-1) !important;
   border: 0 !important;
@@ -43,7 +44,9 @@
 
 .colors :is([role="button"], [role="switch"]) {
   position: relative;
-  flex: 0 0 40px;
+  /* 40px at rest; inner pages add Back, so nine items share what a phone's width leaves them. */
+  flex: 0 1 40px;
+  min-width: 0;
   height: 44px;
   color: var(--muted);
   transition: color var(--motion-feedback) var(--ease-out);
@@ -86,15 +89,6 @@
   font-size: var(--text-meta);
 }
 
-@media (max-width: 360px) {
-  .colors :is([role="button"], [role="switch"]) {
-    flex-basis: 36px;
-    min-width: 0;
-  }
-}
-
-/* Eight items still fit a 320px screen. */
 @media (max-width: 340px) {
   .colors { padding: 0 4px !important; }
-  .colors :is([role="button"], [role="switch"]) { flex-basis: 32px; }
 }

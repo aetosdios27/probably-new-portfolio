@@ -12,8 +12,8 @@ export type AgentProject = {
   repo: string;
   /** A public deployed site, if there is one. */
   site: string | null;
-  /** Additional public package or live links, if any. */
-  links?: { label: string; url: string }[];
+  /** Where it is published, if anywhere. */
+  packages: { label: string; url: string }[];
   about: string[];
   benchmarks: Benchmark[];
   selected: boolean;
@@ -27,7 +27,7 @@ export type AgentDocumentData = {
   status: string;
   timezone: string;
   contact: { email: string; call: string; github: string; x: string; linkedin: string };
-  skills: { languages: string[]; systems: string[]; aiSystems?: string[]; tools: string[] };
+  skills: { languages: string[]; systems: string[]; aiSystems: string[]; tools: string[] };
   highlights: readonly { name: string; href: string; context: string }[];
   projects: AgentProject[];
   contributions: Contribution[];
@@ -45,15 +45,24 @@ function benchmarkTable(benchmarks: Benchmark[]) {
   return ["| Measure | Before | After | Change |", "| --- | --- | --- | --- |", ...rows].join("\n");
 }
 
+function comparisonTable(benchmarks: Benchmark[]) {
+  const rows = benchmarks.map(({ label, conditions, result, versus }) => `| ${cell(label)} | ${cell(conditions ?? "")} | ${cell(result)} | ${cell(versus ?? "n/a")} |`);
+  return ["| Measure | Conditions | Result | Against |", "| --- | --- | --- | --- |", ...rows].join("\n");
+}
+
 function project(p: AgentProject, url: (path: string) => string) {
   const lines = [`### ${p.name}`, "", p.descriptor, ""];
   lines.push(`- Languages: ${list(p.languages)}`);
   lines.push(`- Source: ${p.repo}`);
   if (p.site) lines.push(`- Site: ${p.site}`);
-  if (p.links?.length) lines.push(`- Links: ${p.links.map((l) => `[${l.label}](${l.url})`).join(", ")}`);
+  if (p.packages.length) lines.push(`- Packages: ${p.packages.map((l) => `[${l.label}](${l.url})`).join(", ")}`);
   lines.push(`- Page: ${url(`/playground/${p.slug}`)}`);
   if (p.about.length) lines.push("", ...p.about.flatMap((paragraph) => [paragraph, ""]).slice(0, -1));
-  if (p.benchmarks.length) lines.push("", "Benchmarks (from the project's README):", "", benchmarkTable(p.benchmarks));
+  // A curated row stands against other systems; a row read out of a README is this project before and after.
+  const compared = p.benchmarks.filter((row) => row.conditions);
+  const measured = p.benchmarks.filter((row) => !row.conditions);
+  if (compared.length) lines.push("", "Benchmarks (from the project's repository):", "", comparisonTable(compared));
+  if (measured.length) lines.push("", "Benchmarks (from the project's README):", "", benchmarkTable(measured));
   return lines.join("\n");
 }
 
@@ -84,7 +93,7 @@ export function agentMarkdown(d: AgentDocumentData): string {
     "",
     `- Languages: ${list(d.skills.languages)}`,
     `- Systems: ${list(d.skills.systems)}`,
-    ...(d.skills.aiSystems?.length ? [`- AI systems & evals: ${list(d.skills.aiSystems)}`] : []),
+    `- AI systems and evals: ${list(d.skills.aiSystems)}`,
     `- Tools and frameworks: ${list(d.skills.tools)}`,
     "",
     "## Selected work",

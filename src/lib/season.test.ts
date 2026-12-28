@@ -18,7 +18,7 @@ function boot(search: string, now: number, stored: string | null, prefersLight: 
 }
 
 describe("seasons", () => {
-  test("each season runs from the 15th for two months", () => {
+  test("seasons turn on the 15th, and winter runs from mid-December to mid-March", () => {
     assert.equal(seasonOf(3, 14), "winter");
     assert.equal(seasonOf(3, 15), "spring");
     assert.equal(seasonOf(5, 15), "summer");
@@ -26,9 +26,11 @@ describe("seasons", () => {
     assert.equal(seasonOf(9, 15), "autumn");
     assert.equal(seasonOf(11, 14), "autumn");
     assert.equal(seasonOf(11, 15), "prewinter");
-    assert.equal(seasonOf(12, 31), "prewinter");
-    assert.equal(seasonOf(1, 14), "prewinter");
-    assert.equal(seasonOf(1, 15), "winter");
+    assert.equal(seasonOf(12, 14), "prewinter");
+    assert.equal(seasonOf(12, 15), "winter");
+    assert.equal(seasonOf(12, 31), "winter");
+    assert.equal(seasonOf(1, 14), "winter");
+    assert.equal(seasonOf(2, 28), "winter");
   });
 
   test("mid-season is unblended, and a turn is approached and left without a jump", () => {
@@ -44,9 +46,20 @@ describe("seasons", () => {
     assert.ok(Math.abs(justBefore.blend - 0.5) < 0.01 && Math.abs(justAfter.blend - 0.5) < 0.01);
   });
 
-  test("the year boundary sits inside pre-winter", () => {
-    assert.deepEqual(seasonAt(india("2026-12-31")), { season: "prewinter", toward: "prewinter", blend: 0 });
-    assert.equal(seasonAt(india("2027-01-12")).toward, "winter");
+  test("winter is full by Christmas and holds across the new year", () => {
+    assert.equal(seasonAt(india("2026-12-10")).toward, "winter");
+    for (const day of ["2026-12-25", "2026-12-31", "2027-01-01", "2027-01-15", "2027-03-04"])
+      assert.deepEqual(seasonAt(india(day)), { season: "winter", toward: "winter", blend: 0 }, day);
+    assert.equal(seasonAt(india("2027-03-10")).toward, "spring");
+  });
+
+  test("no day of the year jumps to another look", () => {
+    const weights = (at: Date) => { const { season, toward, blend } = seasonAt(at); return SEASONS.map((s) => (s === season ? 1 - blend : 0) + (s === toward ? blend : 0)); };
+    for (let day = 0; day < 366; day++) {
+      const now = Date.UTC(2027, 6, 1, 6) + day * 86_400_000;
+      const today = weights(new Date(now)), tomorrow = weights(new Date(now + 86_400_000));
+      today.forEach((weight, i) => assert.ok(Math.abs(weight - tomorrow[i]) <= 0.051, new Date(now).toISOString()));
+    }
   });
 
   test("follows the date in India, not the visitor's", () => {

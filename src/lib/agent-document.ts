@@ -4,7 +4,7 @@ import { highlightProjects, identity, skills } from "@/content/portfolio";
 import { agentMarkdown, llmsTxt, type AgentDocumentData } from "./agent-markdown";
 import { getOpenSourceContributions } from "./open-source";
 import { OPEN_SOURCE_AUTHOR } from "./open-source-policy";
-import { getProjects, isComingSoon, isSelected, repoUrl, siteUrl } from "./playground/projects";
+import { getProjects, isComingSoon, isSelected, packagesOf, repoUrl, siteUrl } from "./playground/projects";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aetosdios.xyz";
 
@@ -38,10 +38,7 @@ async function loadData(): Promise<AgentDocumentData> {
       languages: p.languages,
       repo: repoUrl(p.slug),
       site: isComingSoon(p.slug) ? null : siteUrl(p),
-      links: p.demos.filter(({ url }) => {
-        const site = isComingSoon(p.slug) ? null : siteUrl(p);
-        return !site || new URL(url).host !== new URL(site).host;
-      }),
+      packages: packagesOf(p.slug),
       about: p.about,
       benchmarks: p.benchmarks ?? [],
       selected: isSelected(p.slug),
