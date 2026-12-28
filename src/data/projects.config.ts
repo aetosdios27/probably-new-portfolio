@@ -154,7 +154,7 @@ export const projectsConfig: {
     konto: [{ label: 'npm', url: 'https://www.npmjs.com/package/@konto-ledger/core' }],
   },
   // Deployed sites that exist but are not public yet: shown blurred, with a "launching soon" tooltip.
-  comingSoon: ['kiban'],
+  comingSoon: [],
   hidden: [
     'homebrew-axiom',
     'homebrew-tap',
