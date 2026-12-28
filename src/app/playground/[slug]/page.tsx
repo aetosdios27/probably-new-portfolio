@@ -15,7 +15,7 @@ import { PlaygroundFrame } from '../frame';
 import styles from '../playground.module.css';
 import { projectDither } from '@/lib/dither-themes';
 
-const REGISTRY_ICONS: Record<string, typeof FaRust> = { 'crates.io': FaRust, PyPI: FaPython, npm: FaNpm };
+const REGISTRY_ICONS: Record<string, typeof FaRust> = { 'crates.io': FaRust, 'pypi.org': FaPython, 'www.npmjs.com': FaNpm };
 
 export const dynamicParams = false;
 export function generateStaticParams() { return getSelectedProjects().map(({ slug }) => ({ slug })); }
@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {site && isComingSoon(project.slug) && <SoonLink icon={<LuGlobe />} label={siteHost} ariaLabel={`${project.name} website: launching soon`} />}
         {site && !isComingSoon(project.slug) && <IconLink href={site} icon={LuGlobe} label={siteHost} external ariaLabel={`${project.name} website: ${siteHost}`} />}
         <IconLink href={repoUrl(project.slug)} icon={FaGithub} label="GitHub" external ariaLabel={`${project.name} on GitHub`} />
-        {packagesOf(project.slug).map(({ label, url }) => <IconLink key={url} href={url} icon={REGISTRY_ICONS[label] ?? LuPackage} label={label} external ariaLabel={`${project.name} on ${label}`} />)}
+        {packagesOf(project.slug).map(({ label, url }) => <IconLink key={url} href={url} icon={REGISTRY_ICONS[new URL(url).host] ?? LuPackage} label={label} external ariaLabel={`${label} package for ${project.name}`} />)}
       </IconLinkRow>
       {project.image && <figure className={styles.hero}>
         <Image src={project.image} alt={`${project.name} preview`} width={620} height={400} />
