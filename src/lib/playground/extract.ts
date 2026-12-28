@@ -9,7 +9,9 @@ export function plain(text: string): string {
 }
 
 export function intro(readme: string): string[] {
+  // An HTML title is a heading, not prose; without its tags it would read as a one-word paragraph.
   const cleaned = readme.replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '')
+    .replace(/<h1\b[\s\S]*?<\/h1>/gi, '')
     .replace(/<\/?[a-z][^>]*>/gi, '')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '');
   const blocks = cleaned.split(/\n\s*\n/);
@@ -23,6 +25,8 @@ export function intro(readme: string): string[] {
     if (/^\s*(#|[-*]\s|\d+\.|\||\[![\w-]+\]|\[[^\]]+\]:|[-*_]{3,}\s*$)/.test(block)) continue;
     let text = plain(block.replace(/^>\s?/gm, ''));
     if (!text || /^(build|license|status|docs)\s*$/i.test(text)) continue;
+    // Neither a table of contents ("Design · Limits") nor a pointer to another file is an introduction.
+    if (/^[^.!?]+(?: · [^.!?]+)+$/.test(text) || /^See \[/.test(block.trim())) continue;
     if (words + text.split(/\s+/).length > 120) {
       const sentences = text.match(/[^.!?]+[.!?](?:\s|$)/g) ?? [];
       text = '';

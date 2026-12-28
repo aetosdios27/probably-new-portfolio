@@ -1,104 +1,122 @@
 import type { Project } from '@/lib/playground/types';
 
+// Copy that sells the work. Open with the biggest win, in words someone outside the field gets, and state
+// it at full strength: every number is checked against the project's repository, so none needs an apology.
+// Two to four paragraphs of two or three lines. Conditions and rivals go in `benchmarks`, one per row.
 const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
   'kiban-omega': {
     languages: ['Rust', 'Python', 'C'],
     about: [
-      'An embedded storage engine and AI-agent memory store in Rust with a lock-free epoch-journaled hot tier and runtime-dispatched AVX2/AVX-512 SIMD kernels (differential scalar equivalence tested): reached 259M ops/s on 16 threads (95% reads, 8B values, 5 ms disk sync) vs. 75M for checkpointed Microsoft FASTER (128M in-memory), and 1.4–1.5x tuned RocksDB on mixed workloads 4x larger than RAM.',
-      'Engineered a multi-lane WAL with GF(2^8) torn-sector parity healing and homomorphic LtHash flush/compaction verification; survived 11,000+ VM power-cut and torn-write fault injections with zero lost confirmed writes.',
-      'Ships MobiusConeIndex, a local-frame hyperbolic vector index applying f64 Lorentz boosts per cluster centroid before 2-bit quantization, local f16 reranking, and triangle-inequality cone pruning (99.9–100% recall@10 in 7.5–8.1 µs on 100K×128 clustered vectors across radii 2–12, 56–63x faster than global 2-bit codes), plus hybrid agent retrieval (2-bit vector, BM25, entity graph, temporal decay) with C/Python bindings and an MCP server: 52.2% top-20 recall on 24 held-out Salesforce HERB products (vs. 49.3% vector+BM25, 40.5% vector-only) and 89% vs. 72% macro score against exact vector search on a 100-question LongMemEval-format eval suite. Published on crates.io and PyPI.',
+      'Microsoft built a database called FASTER. This one is faster: 259 million operations a second while syncing to disk every 5 ms, twice what FASTER does with saving switched off. When both have to save, the lead is 3.4×.',
+      'It has been through more than 11,000 power cuts in a virtual machine, with writes dropped and torn in flight, and has never lost one it confirmed.',
+      'It is also a long-term memory for AI agents. One call searches meaning, words, connections and time, and finds more of the right answers than vector search or hybrid RAG. When a fact changes it keeps the old one, so an agent can ask what was true in March.',
+      'Deep in hyperbolic space, where ordinary quantization finds 9–13% of the nearest neighbours, its MobiusConeIndex finds 99.9–100%, up to 63 times faster.',
     ],
     benchmarks: [
       {
-        label: '16-thread durable KV (95% reads, 8B values, 5 ms disk sync)',
-        baseline: '75M ops/s (FASTER checkpointed) / 128M (in-memory)',
+        label: 'Reads and writes, saving to disk',
+        conditions: '16 threads, 95% reads, 8-byte values',
         result: '259M ops/s',
-        delta: null,
-        source: 'kiban-omega README.md',
+        versus: 'FASTER 75M',
+        baseline: null, delta: null, source: 'README.md, In memory',
       },
       {
-        label: 'Mixed reads & writes 4x larger than RAM (4.3 GB in 1 GB RAM)',
-        baseline: 'Tuned RocksDB',
-        result: '1.4–1.5x throughput',
-        delta: null,
-        source: 'kiban-omega README.md',
+        label: 'Data larger than memory',
+        conditions: '4.3 GB in 1 GB of RAM, half writes',
+        result: '1.4–1.5×',
+        versus: 'tuned RocksDB',
+        baseline: null, delta: null, source: 'README.md, Larger than memory',
       },
       {
-        label: 'VM power-cut & torn-write fault injections',
-        baseline: null,
-        result: '11,000+ cuts, 0 lost confirmed writes',
-        delta: null,
-        source: 'kiban-omega README.md',
+        label: 'Confirmed writes lost',
+        conditions: '11,000+ power cuts in a virtual machine',
+        result: '0',
+        baseline: null, delta: null, source: 'README.md, Durability',
       },
       {
-        label: 'MobiusConeIndex (100K×128 clustered, radii 2–12)',
-        baseline: '9–13% recall@10 in 443–485 µs (global 2-bit)',
-        result: '99.9–100% recall@10 in 7.5–8.1 µs (56–63x faster)',
-        delta: null,
-        source: 'kiban-omega BENCHMARKS.md',
+        label: 'Deep hyperbolic recall@10',
+        conditions: '100K synthetic vectors, 8 µs each',
+        result: '99.9–100%',
+        versus: '2-bit codes 9–13%',
+        baseline: null, delta: null, source: 'BENCHMARKS.md, Hyperbolic Search in Local Frames',
       },
       {
-        label: 'Salesforce HERB (24 held-out products, top-20 recall)',
-        baseline: '49.3% (vector+BM25) / 40.5% (vector-only)',
+        label: 'Search 100K memories',
+        conditions: '8 workers at once, median',
+        result: '0.55 ms',
+        versus: 'SQLite scan 78 ms',
+        baseline: null, delta: null, source: 'BENCHMARKS.md, One store shared by eight workers',
+      },
+      {
+        label: 'Answers in work documents',
+        conditions: 'HERB, 24 held-out products, top 20',
         result: '52.2%',
-        delta: null,
-        source: 'kiban-omega README.md & BENCHMARKS.md',
+        versus: 'hybrid RAG 49.3%',
+        baseline: null, delta: null, source: 'README.md, How it compares',
       },
       {
-        label: 'LongMemEval-format 100-question suite (nomic-embed-text, Macro@5)',
-        baseline: '72.0% (exact f32 + SQLite)',
-        result: '89.0%',
-        delta: null,
-        source: 'kiban-omega BENCHMARKS.md',
+        label: 'Memory over long chats',
+        conditions: '100 LongMemEval-style questions',
+        result: '89%',
+        versus: 'exact search 72%',
+        baseline: null, delta: null, source: 'BENCHMARKS.md, V4, nomic-embed-text, Macro@5',
       },
-    ],
-    demos: [
-      { label: 'crates.io (kiban-omega)', url: 'https://crates.io/crates/kiban-omega' },
-      { label: 'PyPI (kiban-omega)', url: 'https://pypi.org/project/kiban-omega/' },
     ],
   },
   kiban: {
     languages: ['Rust'],
     about: [
-      'A zero-dependency embedded LSM-tree key-value storage engine written from first principles in Rust, with write-ahead logging, group commit, MVCC snapshots, leveled compaction, Bloom filters, and CRC-32 integrity.',
-      'Reaches 2.2–2.7x faster median warm point reads than tuned RocksDB on 1M keys, and has been verified across 10M crash-simulation seeds per suite with zero failures.',
+      'Written from first principles with zero dependencies, and it beats the engines people reach for. A cached point read takes 1.09 µs: 2.6 times as fast as a tuned RocksDB, 1.9 times as fast as SQLite, and ahead of LMDB.',
+      'Writes go to a write-ahead log, then to an in-memory memtable. Flushes produce sorted SSTables. Compaction merges SSTables and drops versions that no active snapshot can observe.',
+      'Ten million crash-simulation seeds have run against it without a single failure.',
     ],
     benchmarks: [
       {
-        label: 'Median warm point reads (1M keys)',
-        baseline: 'Tuned RocksDB',
-        result: '2.2–2.7x faster',
-        delta: null,
-        source: 'kiban benchmarks & resume',
+        label: 'Point read',
+        conditions: '1M records, cached, median',
+        result: '1.09 µs',
+        versus: 'RocksDB 2.75 µs',
+        baseline: null, delta: null, source: 'validation/site-refresh/REPORT.md',
       },
       {
-        label: 'Crash-simulation verification',
-        baseline: null,
-        result: '10M seeds per suite, 0 failures',
-        delta: null,
-        source: 'kiban crash simulation',
+        label: 'Latest ten records',
+        conditions: '1M records, cached, median',
+        result: '1.95 µs',
+        versus: 'RocksDB 8.19 µs',
+        baseline: null, delta: null, source: 'validation/site-refresh/REPORT.md',
+      },
+      {
+        label: 'Synced writes',
+        conditions: '16 writers sharing each sync',
+        result: '14.1K/s',
+        versus: 'RocksDB 12.8K/s',
+        baseline: null, delta: null, source: 'validation/site-refresh/REPORT.md',
+      },
+      {
+        label: 'Crash simulation failures',
+        conditions: '10M seeds',
+        result: '0',
+        baseline: null, delta: null, source: 'site/claims.json, local_sweeps',
       },
     ],
   },
   kurogane: {
     about: [
-      'A from-scratch Raft consensus implementation in Rust (unsafe_code = "forbid") structured as a std-only sans-IO protocol core emitting explicit persistence and timer effects, paired with a Tokio/gRPC multi-node runtime covering elections, replication, snapshots, and joint-consensus membership changes.',
-      'Includes a deterministic simulation harness and linearizability checker injecting seeded partitions and crashes; an end-to-end paper-reconciliation audit caught and fixed a follower-stranding bug across partitioned membership changes.',
+      'Raft from nothing: elections, replication, persistence, snapshots and live membership changes, running over real sockets and real disks.',
+      'The protocol core uses only the standard library and never touches a clock, a socket or a random number itself, so every run can be replayed exactly. A simulator puts real replicas through partitions, crashes and restarts while a linearizability checker judges every answer the clients saw.',
+      'Then the whole thing was audited against the Raft paper. That caught a bug which could strand a follower for good during a membership change, now fixed and covered by a regression test.',
     ],
   },
   styx: {
     about: [
-      'A from-scratch BitTorrent v1 client in Rust (no external torrent engine) with custom bencode and peer-wire framing, HTTP/UDP trackers, a runtime Kademlia DHT worker, BEP 9 metadata exchange, verified piece disk I/O, and Unix-socket daemon, CLI, TUI, and Tauri v2 desktop shells.',
-      'Hardened untrusted network paths with strict zero-trust parsers, cryptographic piece verification, bounded typed channels, and crash-resumable daemon state; incomplete v2 and app-level DHT-only paths remain explicitly gated.',
+      'There is no torrent library underneath. Bencode, the peer protocol, HTTP and UDP trackers, the DHT, magnet metadata, verified storage, the daemon and the desktop app are all written here.',
+      'It downloads real torrents from real peers, checks every piece against its hash, picks up where it left off after a restart, and seeds back what it has verified.',
     ],
   },
   konto: {
     about: [
-      'An immutable double-entry accounting ledger inside PostgreSQL enforcing zero-sum conservation via deferred constraint triggers, bigint arithmetic, idempotency keys, and snapshot-accelerated balance queries.',
-      'Includes an MCP server staging agent-proposed transfer intents with expiry for explicit human approval before financial mutation. Published on npm as @konto-ledger/core.',
-    ],
-    demos: [
-      { label: 'npm (@konto-ledger/core)', url: 'https://www.npmjs.com/package/@konto-ledger/core' },
+      'Konto has no balance column. Money moves between accounts as entries that sum to zero, entries are never changed, and a balance is the sum of an account’s entries. PostgreSQL enforces the first two itself, so not even a stray script can break the books.',
+      'The tests fire random transfers and holds from eight connections at once, then recompute every balance from scratch. AI agents get a ledger they can read and propose to, and only a person can move the money.',
     ],
   },
 };
@@ -109,6 +127,7 @@ export const projectsConfig: {
   order: string[];
   selected: string[];
   sites: Record<string, string>;
+  packages: Record<string, { label: string; url: string }[]>;
   comingSoon: string[];
   hidden: string[];
   forceInclude: string[];
@@ -126,6 +145,14 @@ export const projectsConfig: {
     scribe: 'https://scribeit.dev',
     webnotes: 'https://web-notes-lyart.vercel.app',
   },
+  // Published packages, shown beside the GitHub link.
+  packages: {
+    'kiban-omega': [
+      { label: 'crates.io', url: 'https://crates.io/crates/kiban-omega' },
+      { label: 'PyPI', url: 'https://pypi.org/project/kiban-omega/' },
+    ],
+    konto: [{ label: 'npm', url: 'https://www.npmjs.com/package/@konto-ledger/core' }],
+  },
   // Deployed sites that exist but are not public yet: shown blurred, with a "launching soon" tooltip.
   comingSoon: ['kiban'],
   hidden: [
@@ -142,11 +169,11 @@ export const projectsConfig: {
   forceInclude: ['kiban-omega', 'kiban', 'kurogane', 'styx', 'konto', 'scribe', 'webnotes', 'iris', 'shiden'],
   excludePatterns: [/clone$/i, /notes/i, /landing-page/i, /-site$/i, /portfolio/i, /solution/i, /cohort/i, /^cp-/i, /^learning-/i, /logs?$/i],
   descriptors: {
-    'kiban-omega': 'Embedded Rust storage engine & AI-agent memory store: 259M ops/s durable KV (5 ms sync), MobiusConeIndex hyperbolic search, and hybrid retrieval via C/Python/MCP.',
-    kiban: 'Zero-dependency embedded LSM-tree storage engine in Rust with WAL, group commit, MVCC snapshots, leveled compaction, and 10M-seed crash simulation.',
-    kurogane: 'Sans-IO Raft consensus engine in Rust with a deterministic simulation harness, linearizability checker, snapshots, joint consensus, and Tokio/gRPC runtime.',
-    styx: 'From-scratch BitTorrent v1 client in Rust with custom peer-wire framing, HTTP/UDP trackers, runtime Kademlia DHT worker, BEP 9 metadata exchange, and verified piece I/O.',
-    konto: 'Immutable double-entry ledger inside PostgreSQL enforcing zero-sum invariants via deferred constraint triggers, bigint arithmetic, and a human-approval MCP server.',
+    'kiban-omega': '259 million operations a second, synced to disk every 5 ms. An embedded database in Rust, with a long-term memory for AI agents.',
+    kiban: 'An embedded LSM-tree storage engine, written from first principles in Rust. Cached reads run 2.6× faster than a tuned RocksDB.',
+    kurogane: 'Raft consensus written from scratch in Rust, hardened in a deterministic simulator and audited end to end against the paper.',
+    styx: 'A BitTorrent client written from scratch in Rust, from the wire protocol to the desktop app.',
+    konto: 'A double-entry ledger that lives inside PostgreSQL. If the books do not balance, they do not commit.',
     shiden: 'A small Redis-compatible in-memory server in Go that speaks RESP2 over TCP with key expiry, built as a learning system.',
     iris: 'A Linux image viewer in Rust on GTK4/libadwaita, with a Vulkan renderer, RAW support, and ICC-aware color conversion.',
   },

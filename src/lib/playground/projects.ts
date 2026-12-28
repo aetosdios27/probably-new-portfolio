@@ -21,4 +21,5 @@ const OWNER = 'aetosdios27';
 export function repoUrl(slug: string) { return `https://github.com/${OWNER}/${slug}`; }
 export function isSelected(slug: string) { return projectsConfig.selected.includes(slug); }
 export function siteUrl(project: Pick<Project, 'slug' | 'homepage'>) { return projectsConfig.sites[project.slug] ?? project.homepage ?? null; }
+export function packagesOf(slug: string) { return projectsConfig.packages[slug] ?? []; }
 export function isComingSoon(slug: string) { return projectsConfig.comingSoon.includes(slug); }

@@ -15,15 +15,16 @@ const data: AgentDocumentData = {
   projects: [
     {
       name: "Kiban", slug: "kiban", descriptor: "A storage engine.", languages: ["Rust"], repo: "https://github.com/me/kiban", site: null,
-      links: [{ label: "crates.io", url: "https://crates.io/crates/kiban" }],
+      packages: [{ label: "crates.io", url: "https://crates.io/crates/kiban" }],
       about: ["Writes go to a WAL."], selected: true,
       benchmarks: [
         { label: "90R/10W · after · gets/s", baseline: "468K gets/s", result: "4.22M gets/s", delta: 801.7, source: "" },
         { label: "90R/10W · after · us", baseline: "368us", result: "7.48us", delta: -98, source: "" },
+        { label: "Point read", conditions: "1M records", baseline: null, result: "1.09 µs", versus: "RocksDB 2.75 µs", delta: null, source: "" },
         { label: "a | b", baseline: null, result: "1", delta: null, source: "" },
       ],
     },
-    { name: "Iris", slug: "iris", descriptor: "An image viewer.", languages: ["Rust"], repo: "https://github.com/me/iris", site: "https://iris.dev", about: [], benchmarks: [], selected: false },
+    { name: "Iris", slug: "iris", descriptor: "An image viewer.", languages: ["Rust"], repo: "https://github.com/me/iris", site: "https://iris.dev", packages: [], about: [], benchmarks: [], selected: false },
   ],
   contributions: [{ name: "Zed", description: "Honor window preferences", number: 61048, status: "Merged", href: "https://github.com/zed/pull/61048", organization: "zed-industries", activityAt: "2026-10-01T00:00:00Z" }],
   contributionsLastYear: 1629,
@@ -45,13 +46,14 @@ describe("agent markdown", () => {
   test("writes benchmarks as a table an agent can read, with plain names and safe cells", () => {
     assert.match(doc, /\| 90R\/10W throughput \| 468K gets\/s \| 4\.22M gets\/s \| \+801\.7% \|/);
     assert.match(doc, /\| 90R\/10W p99 latency \| 368us \| 7\.48us \| -98% \|/);
+    assert.match(doc, /\| Point read \| 1M records \| 1\.09 µs \| RocksDB 2\.75 µs \|/);
     assert.match(doc, /\| a \\\| b \| n\/a \| 1 \| n\/a \|/);
   });
 
   test("lists selected projects in full and the rest briefly, and every contribution", () => {
     assert.match(doc, /### Kiban\n\nA storage engine\./);
-    assert.match(doc, /- AI systems & evals: Vector search, MCP/);
-    assert.match(doc, /- Links: \[crates\.io\]\(https:\/\/crates\.io\/crates\/kiban\)/);
+    assert.match(doc, /- AI systems and evals: Vector search, MCP/);
+    assert.match(doc, /- Packages: \[crates\.io\]\(https:\/\/crates\.io\/crates\/kiban\)/);
     assert.match(doc, /- Page: https:\/\/example\.dev\/playground\/kiban/);
     assert.match(doc, /## More projects\n\n- \[Iris\]\(https:\/\/github\.com\/me\/iris\): An image viewer\. \(Rust\)/);
     assert.match(doc, /\*\*Zed\*\*: Honor window preferences \(\[#61048\]\(https:\/\/github\.com\/zed\/pull\/61048\), merged, 2026-10-01\)/);

@@ -13,43 +13,24 @@ export const identity = {
 // Editorial order, not a release timeline. Year metadata deliberately avoids
 // implying exact completion dates. Keep this shortlist at four max.
 export const highlightProjects = [
-  {
-    name: "kiban-omega",
-    href: "https://github.com/aetosdios27/kiban-omega",
-    year: "2026",
-    context: "Embedded Rust storage engine & AI-agent memory store: 259M ops/s durable KV (5 ms sync), MobiusConeIndex hyperbolic search, and hybrid retrieval with C/Python/MCP bindings.",
-  },
-  {
-    name: "Kiban",
-    href: "https://github.com/aetosdios27/kiban",
-    year: "2026",
-    context: "Zero-dependency embedded LSM-tree storage engine in Rust with WAL, group commit, MVCC snapshots, leveled compaction, and 10M-seed crash simulation.",
-  },
-  {
-    name: "Kurogane",
-    href: "https://github.com/aetosdios27/kurogane",
-    year: "2026",
-    context: "Sans-IO Raft consensus engine in Rust with a deterministic simulation harness, linearizability checker, snapshots, joint consensus, and Tokio/gRPC runtime.",
-  },
-  {
-    name: "Styx",
-    href: "https://github.com/aetosdios27/Styx",
-    year: "2026",
-    context: "From-scratch BitTorrent v1 client in Rust with custom peer-wire framing, HTTP/UDP trackers, runtime Kademlia DHT worker, BEP 9 metadata exchange, and verified piece I/O.",
-  },
+  { name: "kiban-omega", href: "https://github.com/aetosdios27/kiban-omega", year: "2026", context: "Microsoft built a database called FASTER. This one is faster: 259 million operations a second, synced to disk every 5 ms." },
+  { name: "Kiban", href: "https://github.com/aetosdios27/kiban", year: "2026", context: "A storage engine written from first principles in Rust. Cached reads are 2.6× faster than a tuned RocksDB." },
+  { name: "Kurogane", href: "https://github.com/aetosdios27/kurogane", year: "2026", context: "A from-scratch Raft implementation with deterministic simulation, persistence, snapshots, joint consensus, and a real networked runtime." },
+  { name: "Styx", href: "https://github.com/aetosdios27/Styx", year: "2026", context: "A from-scratch BitTorrent client implementing the protocol stack in Rust." },
 ] as const;
 
-// PR states verified live on GitHub on 2026-12-28. All listed PRs are merged.
+// What each pull request changed, in plain words, for the tooltip and the agent document. Name, number,
+// status and date come from GitHub, so they are not repeated here where they could go stale.
 export const openSource = [
-  { name: "DataFusion", description: "Extend CI coverage to run microbenchmarks", number: 25836, status: "Merged", href: "https://github.com/apache/datafusion/pull/25836" },
-  { name: "HelixDB", description: "Block CLI path-traversal characters in instance names", number: 1064, status: "Merged", href: "https://github.com/HelixDB/helix-db/pull/1064" },
-  { name: "HelixDB", description: "Cap unrestricted vector and text search results to bound HNSW work", number: 1073, status: "Merged", href: "https://github.com/HelixDB/helix-db/pull/1073" },
-  { name: "HelixDB", description: "Share one property decode across ORDER BY keys", number: 1071, status: "Merged", href: "https://github.com/HelixDB/helix-db/pull/1071" },
-  { name: "Knowhere", description: "Bound DiskANN AIO pool waits and fix shutdown data race", number: 1787, status: "Merged", href: "https://github.com/zilliztech/knowhere/pull/1787" },
-  { name: "Turso", description: "Restore SQLite numeric-affinity whitespace parity", number: 8465, status: "Merged", href: "https://github.com/tursodatabase/turso/pull/8465" },
-  { name: "Zed", description: "Honor window preferences when opening remote projects", number: 61048, status: "Merged", href: "https://github.com/zed-industries/zed/pull/61048" },
-  { name: "Nix", description: "Exclude rl-next.md in official release packaging", number: 16154, status: "Merged", href: "https://github.com/NixOS/nix/pull/16154" },
-  { name: "NativeLink", description: "Handle zero digests in CompressionStore", number: 2548, status: "Merged", href: "https://github.com/TraceMachina/nativelink/pull/2548" },
+  { href: "https://github.com/apache/datafusion/pull/25836", description: "Put every microbenchmark under CI, and fixed the ones that panicked" },
+  { href: "https://github.com/HelixDB/helix-db/pull/1064", description: "Closed a path traversal that could delete folders outside the project" },
+  { href: "https://github.com/HelixDB/helix-db/pull/1073", description: "Capped a search that let one request walk the whole vector index" },
+  { href: "https://github.com/HelixDB/helix-db/pull/1071", description: "Cut ORDER BY from one decode per sort key to one per row" },
+  { href: "https://github.com/zilliztech/knowhere/pull/1787", description: "Fixed a permanent hang in Milvus’s DiskANN search engine" },
+  { href: "https://github.com/tursodatabase/turso/pull/8465", description: "Fixed number parsing that rejected inserts SQLite accepts" },
+  { href: "https://github.com/zed-industries/zed/pull/61048", description: "Fixed remote projects ignoring your choice of window" },
+  { href: "https://github.com/NixOS/nix/pull/16154", description: "Fixed unreleased notes leaking into official release manuals" },
+  { href: "https://github.com/TraceMachina/nativelink/pull/2548", description: "Fixed empty files breaking uploads to a compressed cache" },
 ];
 
 // From the resume's technical skills, for the agent-readable version of the site.

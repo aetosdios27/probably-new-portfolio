@@ -46,12 +46,19 @@
 .metricRow:not(:last-child) { border-bottom: 1px solid var(--border); }
 .metricRow dt, .demoRow > :first-child { color: var(--foreground); overflow-wrap: anywhere; }
 .metricRow dt { font-size: 14px; }
+.conditions, .versus { display: block; color: var(--subtle); font-size: var(--text-meta); }
+.conditions { overflow-wrap: break-word; }
+/* The arrow of a before/after row is missing here, so say aloud what the second number is. */
+.versusLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* A row with conditions is two short lines on each side. Both stay short enough to sit side by side on a phone. */
+.comparison { grid-template-columns: minmax(0, 1fr) auto; line-height: 20px; }
+.comparison .measurement > :first-child { color: var(--accent); }
 .measurement { text-align: right; font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .demoRow > :last-child { text-align: right; }
 .demoRow > :last-child { font-family: var(--font-mono); font-size: var(--text-meta); color: var(--subtle); }
 .delta { color: var(--accent); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .title { font-size: clamp(34px, 9vw, var(--text-display)); }
-  .metricRow { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .measurement { text-align: left; }
+  .metricRow:not(.comparison) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .metricRow:not(.comparison) .measurement { text-align: left; }
 }

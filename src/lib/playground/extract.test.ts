@@ -7,6 +7,10 @@ test('intro retains original prose and handles an About heading, badges, and HTM
   expect(intro('# Title\n\n![badge](https://shield/x.svg)\n\n<p>Original **wording** here.</p>\n\nSecond paragraph.\n\n## Install\n\nDo not extract.')).toEqual(['Original wording here.', 'Second paragraph.']);
   expect(intro('## About\n\nThe original intro.\n\n## Usage\n\nIgnore.')).toEqual(['The original intro.']);
 });
+test('intro skips an HTML title, a row of section links, and pointers to other files', () => {
+  const readme = '<h1 align="center">Konto</h1>\n\n<p align="center">\n  A ledger in your database.\n  <br><br>\n  <a href="#design">Design</a>\n  ·\n  <a href="#limits">Limits</a>\n</p>\n\nMoney moves as entries.\n\nSee [architecture](A.md) and [the changelog](C.md) for more.\n\n## Install';
+  expect(intro(readme)).toEqual(['A ledger in your database.', 'Money moves as entries.']);
+});
 test('comparison uses literal same-unit values and the nearest before column', () => {
   const rows = benchmarks('## Performance\n\n| metric | before | after |\n|---|---|---|\n| reads | 280K ops/s | 4.91M ops/s |');
   expect(rows?.[0].delta).toBe(1653.6);

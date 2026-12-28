@@ -1,7 +1,7 @@
 // Curate organizations explicitly. Friend/startup repos cannot enter this feed
 // through activity volume or popularity heuristics. Add organizations deliberately.
 export const OPEN_SOURCE_ORGANIZATIONS = [
-  "zed-industries", "TraceMachina", "HelixDB", "facebook", "tursodatabase", "zilliztech", "apache", "NixOS",
+  "zed-industries", "TraceMachina", "HelixDB", "meta", "tursodatabase", "zilliztech", "apache", "NixOS",
 ] as const;
 
 export const OPEN_SOURCE_AUTHOR = "aetosdios27";
