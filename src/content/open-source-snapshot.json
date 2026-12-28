@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-10-23T07:22:37.500Z",
+  "checkedAt": "2026-12-28T13:00:51.743Z",
   "items": [
     {
       "title": "test: run microbenchmarks in extended CI",
       "html_url": "https://github.com/apache/datafusion/pull/25836",
       "number": 25836,
       "state": "closed",
-      "updated_at": "2026-10-23T04:19:43Z",
+      "updated_at": "2026-10-26T07:11:13Z",
       "draft": false,
       "user": {
         "login": "aetosdios27"
@@ -58,20 +58,6 @@
       }
     },
     {
-      "title": " Fix JNI local reference leak in ByteBuffer multiGet result helper",
-      "html_url": "https://github.com/facebook/rocksdb/pull/15126",
-      "number": 15126,
-      "state": "open",
-      "updated_at": "2026-08-19T12:07:42Z",
-      "draft": false,
-      "user": {
-        "login": "aetosdios27"
-      },
-      "pull_request": {
-        "merged_at": null
-      }
-    },
-    {
       "title": "Honor window preference when opening remote projects",
       "html_url": "https://github.com/zed-industries/zed/pull/61048",
       "number": 61048,
@@ -83,6 +69,20 @@
       },
       "pull_request": {
         "merged_at": "2026-07-31T06:48:43Z"
+      }
+    },
+    {
+      "title": "Appropriate exclusion of rl-next.md when officialRelease = true",
+      "html_url": "https://github.com/NixOS/nix/pull/16154",
+      "number": 16154,
+      "state": "closed",
+      "updated_at": "2026-07-20T22:00:22Z",
+      "draft": false,
+      "user": {
+        "login": "aetosdios27"
+      },
+      "pull_request": {
+        "merged_at": "2026-07-20T22:00:22Z"
       }
     },
     {

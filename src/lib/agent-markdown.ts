@@ -12,6 +12,8 @@ export type AgentProject = {
   repo: string;
   /** A public deployed site, if there is one. */
   site: string | null;
+  /** Additional public package or live links, if any. */
+  links?: { label: string; url: string }[];
   about: string[];
   benchmarks: Benchmark[];
   selected: boolean;
@@ -25,7 +27,7 @@ export type AgentDocumentData = {
   status: string;
   timezone: string;
   contact: { email: string; call: string; github: string; x: string; linkedin: string };
-  skills: { languages: string[]; systems: string[]; tools: string[] };
+  skills: { languages: string[]; systems: string[]; aiSystems?: string[]; tools: string[] };
   highlights: readonly { name: string; href: string; context: string }[];
   projects: AgentProject[];
   contributions: Contribution[];
@@ -48,6 +50,7 @@ function project(p: AgentProject, url: (path: string) => string) {
   lines.push(`- Languages: ${list(p.languages)}`);
   lines.push(`- Source: ${p.repo}`);
   if (p.site) lines.push(`- Site: ${p.site}`);
+  if (p.links?.length) lines.push(`- Links: ${p.links.map((l) => `[${l.label}](${l.url})`).join(", ")}`);
   lines.push(`- Page: ${url(`/playground/${p.slug}`)}`);
   if (p.about.length) lines.push("", ...p.about.flatMap((paragraph) => [paragraph, ""]).slice(0, -1));
   if (p.benchmarks.length) lines.push("", "Benchmarks (from the project's README):", "", benchmarkTable(p.benchmarks));
@@ -71,7 +74,7 @@ export function agentMarkdown(d: AgentDocumentData): string {
     "## At a glance",
     "",
     `- Who: ${d.name}, a systems engineer. ${d.status}`,
-    `- Works on: storage engines, distributed consensus, network protocols, and developer tooling, mostly in Rust.`,
+    `- Works on: storage engines, AI-agent memory and vector search, distributed consensus, and network protocols, mostly in Rust.`,
     `- Based in: ${d.timezone}`,
     `- Open source: pull requests to ${list(d.contributions.map((c) => c.name))}${d.contributionsLastYear == null ? "" : `; ${d.contributionsLastYear} GitHub contributions in the last year`}.`,
     `- Contact: ${d.contact.email}, or book a 15 minute call at ${d.contact.call}`,
@@ -81,6 +84,7 @@ export function agentMarkdown(d: AgentDocumentData): string {
     "",
     `- Languages: ${list(d.skills.languages)}`,
     `- Systems: ${list(d.skills.systems)}`,
+    ...(d.skills.aiSystems?.length ? [`- AI systems & evals: ${list(d.skills.aiSystems)}`] : []),
     `- Tools and frameworks: ${list(d.skills.tools)}`,
     "",
     "## Selected work",

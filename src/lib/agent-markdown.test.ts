@@ -10,11 +10,12 @@ const data: AgentDocumentData = {
   status: "Undergraduate.",
   timezone: "India (IST)",
   contact: { email: "me@example.dev", call: "https://cal.example/15", github: "https://github.com/me", x: "https://x.com/me", linkedin: "https://linkedin.com/in/me" },
-  skills: { languages: ["Rust", "Go"], systems: ["Storage"], tools: ["Tokio"] },
+  skills: { languages: ["Rust", "Go"], systems: ["Storage"], aiSystems: ["Vector search", "MCP"], tools: ["Tokio"] },
   highlights: [{ name: "Kiban", href: "https://github.com/me/kiban", context: "An LSM-tree." }],
   projects: [
     {
       name: "Kiban", slug: "kiban", descriptor: "A storage engine.", languages: ["Rust"], repo: "https://github.com/me/kiban", site: null,
+      links: [{ label: "crates.io", url: "https://crates.io/crates/kiban" }],
       about: ["Writes go to a WAL."], selected: true,
       benchmarks: [
         { label: "90R/10W · after · gets/s", baseline: "468K gets/s", result: "4.22M gets/s", delta: 801.7, source: "" },
@@ -49,6 +50,8 @@ describe("agent markdown", () => {
 
   test("lists selected projects in full and the rest briefly, and every contribution", () => {
     assert.match(doc, /### Kiban\n\nA storage engine\./);
+    assert.match(doc, /- AI systems & evals: Vector search, MCP/);
+    assert.match(doc, /- Links: \[crates\.io\]\(https:\/\/crates\.io\/crates\/kiban\)/);
     assert.match(doc, /- Page: https:\/\/example\.dev\/playground\/kiban/);
     assert.match(doc, /## More projects\n\n- \[Iris\]\(https:\/\/github\.com\/me\/iris\): An image viewer\. \(Rust\)/);
     assert.match(doc, /\*\*Zed\*\*: Honor window preferences \(\[#61048\]\(https:\/\/github\.com\/zed\/pull\/61048\), merged, 2026-10-01\)/);

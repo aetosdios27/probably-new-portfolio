@@ -38,6 +38,10 @@ async function loadData(): Promise<AgentDocumentData> {
       languages: p.languages,
       repo: repoUrl(p.slug),
       site: isComingSoon(p.slug) ? null : siteUrl(p),
+      links: p.demos.filter(({ url }) => {
+        const site = isComingSoon(p.slug) ? null : siteUrl(p);
+        return !site || new URL(url).host !== new URL(site).host;
+      }),
       about: p.about,
       benchmarks: p.benchmarks ?? [],
       selected: isSelected(p.slug),

@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>)}</dl>
     </section></> : null}
     {demos.length > 0 && <><SectionBreak /><section className={styles.section} aria-labelledby="demo-heading">
-      <h2 id="demo-heading" className={styles.heading}>Demo</h2>
+      <h2 id="demo-heading" className={styles.heading}>Links</h2>
       <ul className={styles.index}>{demos.map(link => <li key={link.url}>
         <EditorialLink href={link.url} target="_blank" rel="noopener noreferrer" className={styles.demoRow}>
           <LinkLabel>{link.label}</LinkLabel><span className={styles.descriptor}>{new URL(link.url).host}</span>

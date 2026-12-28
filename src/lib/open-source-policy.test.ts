@@ -40,8 +40,8 @@ describe("curated contribution feed", () => {
 
   test("verified snapshot follows the live policy and preserves editorial descriptions", () => {
     const result = selectContributions(snapshot.items, { "https://github.com/zed-industries/zed/pull/61048": "Honor window preferences when opening remote projects" });
-    assert.deepEqual(result.map((item) => item.name), ["DataFusion", "HelixDB", "Knowhere", "Turso", "RocksDB", "Zed", "NativeLink"]);
-    assert.equal(result.filter((item) => item.status === "Merged").length, 6);
+    assert.deepEqual(result.map((item) => item.name), ["DataFusion", "HelixDB", "Knowhere", "Turso", "Zed", "Nix", "NativeLink"]);
+    assert.equal(result.filter((item) => item.status === "Merged").length, 7);
     assert.equal(result.find((item) => item.name === "Zed")?.description, "Honor window preferences when opening remote projects");
   });
 

@@ -31,6 +31,7 @@ export const PAGE_DITHERS = {
 // slate app. Konto has no site, so it takes a ledger grid in green. Styx and Kurogane
 // have none either and use palette hues. Anything else falls back to a hashed accent.
 const PROJECT_DITHERS: Record<string, Partial<DitherTheme>> = {
+  "kiban-omega": { mode: "lines", color: "#f5c247", frequency: 2.8, speed: 0.06 },
   kiban: { mode: "lines", color: "#f5d547", frequency: 2.2 },
   kurogane: { mode: "bayer", color: APRICOT, mouseEffect: "ripple" },
   styx: { mode: "bayer", color: CYAN, frequency: 4.5, speed: 0.07 },

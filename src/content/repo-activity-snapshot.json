@@ -1,83 +1,163 @@
 {
-  "kiban": [
+  "kiban-omega": [
+    {
+      "kind": "commit",
+      "title": "Release v0.3.0",
+      "url": "https://github.com/aetosdios27/kiban-omega/commit/01313031519a50301d3fec6eb1776f0b4bf8d372",
+      "date": "2026-12-27T03:02:38Z",
+      "ref": "0131303"
+    },
     {
       "kind": "pull",
-      "title": "Group commit: QA tests, stronger crash oracle, deterministic slot test",
-      "url": "https://github.com/aetosdios27/kiban/pull/25",
-      "date": "2026-10-22T06:27:54Z",
+      "title": "Search 5x faster, confirm writes without a sync, and run in little RAM",
+      "url": "https://github.com/aetosdios27/kiban-omega/pull/25",
+      "date": "2026-12-27T02:43:21Z",
       "ref": "#25",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Enable the perfect-hash point index by default",
-      "url": "https://github.com/aetosdios27/kiban/pull/24",
-      "date": "2026-10-20T06:17:42Z",
+      "title": "Find the right project when one agent remembers several",
+      "url": "https://github.com/aetosdios27/kiban-omega/pull/24",
+      "date": "2026-12-27T01:33:29Z",
       "ref": "#24",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Group commit: acknowledge committed writes, panic-safe hand-off, close test gaps",
-      "url": "https://github.com/aetosdios27/kiban/pull/23",
-      "date": "2026-10-19T14:04:06Z",
+      "title": "Search for what changed in memory, not just what is true",
+      "url": "https://github.com/aetosdios27/kiban-omega/pull/23",
+      "date": "2026-12-27T00:18:32Z",
       "ref": "#23",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Add KibanOptions::agent_memory: one-call profile for the benchmarked configuration",
-      "url": "https://github.com/aetosdios27/kiban/pull/22",
-      "date": "2026-10-19T03:37:04Z",
+      "title": "Benchmark eight shared memory sessions and cross-provider handoffs",
+      "url": "https://github.com/aetosdios27/kiban-omega/pull/22",
+      "date": "2026-12-27T00:13:29Z",
       "ref": "#22",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Group commit for durable shared writes: 7.5× throughput at 16 writers",
-      "url": "https://github.com/aetosdios27/kiban/pull/21",
-      "date": "2026-10-19T03:30:32Z",
+      "title": "Find deep hyperbolic memories through the database, C and Python, also after a reopen",
+      "url": "https://github.com/aetosdios27/kiban-omega/pull/21",
+      "date": "2026-12-27T00:04:20Z",
       "ref": "#21",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Opt-in binary fuse filters for SSTs (XXH3), with filter-first misses",
-      "url": "https://github.com/aetosdios27/kiban/pull/20",
-      "date": "2026-10-19T03:08:26Z",
+      "title": "Find deep hyperbolic memories through the database, C and Python, also after a reopen",
+      "url": "https://github.com/aetosdios27/kiban-omega/pull/20",
+      "date": "2026-12-26T23:54:24Z",
       "ref": "#20",
-      "state": "merged"
+      "state": "closed"
     },
     {
       "kind": "pull",
-      "title": "Small-cache point reads beat LMDB: per-value CRC, resident locators, opt-in mmap",
-      "url": "https://github.com/aetosdios27/kiban/pull/19",
-      "date": "2026-10-18T16:03:39Z",
+      "title": "Find deep hyperbolic neighbours that 2-bit codes miss, and up to 60x faster",
+      "url": "https://github.com/aetosdios27/kiban-omega/pull/19",
+      "date": "2026-12-26T23:54:21Z",
       "ref": "#19",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Opt-in PH3 scan extension: latest-K reads faster than LMDB",
-      "url": "https://github.com/aetosdios27/kiban/pull/18",
-      "date": "2026-10-18T08:16:56Z",
+      "title": "docs: update README and user-facing docs for v0.2.0",
+      "url": "https://github.com/aetosdios27/kiban-omega/pull/18",
+      "date": "2026-12-25T16:54:50Z",
       "ref": "#18",
       "state": "merged"
     },
     {
+      "kind": "commit",
+      "title": "Release v0.2.0",
+      "url": "https://github.com/aetosdios27/kiban-omega/commit/9a1e22752d575f65cc9529443fc5404c0cfb683d",
+      "date": "2026-12-25T16:30:42Z",
+      "ref": "9a1e227"
+    }
+  ],
+  "kiban": [
+    {
       "kind": "pull",
-      "title": "Benchmark: Kiban vs expert-tuned RocksDB (LMDB control) on agent-memory workloads",
-      "url": "https://github.com/aetosdios27/kiban/pull/17",
-      "date": "2026-10-18T00:34:57Z",
-      "ref": "#17",
+      "title": "chore(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+      "url": "https://github.com/aetosdios27/kiban/pull/37",
+      "date": "2026-12-11T23:23:38Z",
+      "ref": "#37",
+      "state": "open"
+    },
+    {
+      "kind": "pull",
+      "title": "Benchmark Kiban against tuned libmdbx (LMDB control) on agent-memory workloads",
+      "url": "https://github.com/aetosdios27/kiban/pull/36",
+      "date": "2026-11-22T18:40:32Z",
+      "ref": "#36",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Benchmark: Kiban vs tuned SQLite (LMDB control) on agent-memory workloads",
-      "url": "https://github.com/aetosdios27/kiban/pull/16",
-      "date": "2026-10-18T00:16:38Z",
-      "ref": "#16",
+      "title": "Benchmark Kiban against tuned fjall (LMDB control) on agent-memory workloads",
+      "url": "https://github.com/aetosdios27/kiban/pull/35",
+      "date": "2026-11-22T18:32:44Z",
+      "ref": "#35",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "Benchmark Kiban against tuned redb (LMDB control) on agent-memory workloads",
+      "url": "https://github.com/aetosdios27/kiban/pull/34",
+      "date": "2026-11-22T18:25:44Z",
+      "ref": "#34",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "Measure RocksDB with index and filters outside the block cache",
+      "url": "https://github.com/aetosdios27/kiban/pull/32",
+      "date": "2026-11-22T18:22:27Z",
+      "ref": "#32",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "chore(deps): bump loom from 0.7.2 to 0.7.3",
+      "url": "https://github.com/aetosdios27/kiban/pull/33",
+      "date": "2026-11-13T23:24:53Z",
+      "ref": "#33",
+      "state": "open"
+    },
+    {
+      "kind": "pull",
+      "title": "Record the crash sweeps and three group-commit bugs in site claims",
+      "url": "https://github.com/aetosdios27/kiban/pull/31",
+      "date": "2026-11-02T02:39:25Z",
+      "ref": "#31",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "chore(deps): bump actions/upload-artifact from 4.6.2 to 7.0.2",
+      "url": "https://github.com/aetosdios27/kiban/pull/2",
+      "date": "2026-11-01T16:23:33Z",
+      "ref": "#2",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "Report a group-commit leader panic as CommitAmbiguous",
+      "url": "https://github.com/aetosdios27/kiban/pull/30",
+      "date": "2026-11-01T10:08:20Z",
+      "ref": "#30",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "chore(deps): bump Swatinem/rust-cache from 2.9.2 to 2.9.3",
+      "url": "https://github.com/aetosdios27/kiban/pull/26",
+      "date": "2026-11-01T09:39:08Z",
+      "ref": "#26",
       "state": "merged"
     }
   ],
@@ -225,6 +305,83 @@
       "ref": "07971d5"
     }
   ],
+  "konto": [
+    {
+      "kind": "pull",
+      "title": "Drop the Zod 3 pin from the install command",
+      "url": "https://github.com/aetosdios27/Konto/pull/8",
+      "date": "2026-12-23T00:12:54Z",
+      "ref": "#8",
+      "state": "merged"
+    },
+    {
+      "kind": "commit",
+      "title": "docs: drop the Zod 3 pin from the install command",
+      "url": "https://github.com/aetosdios27/Konto/commit/171f87546f1c5cc791408b3335e3f502d5290656",
+      "date": "2026-12-23T00:07:46Z",
+      "ref": "171f875"
+    },
+    {
+      "kind": "pull",
+      "title": "Release Konto 0.3.0",
+      "url": "https://github.com/aetosdios27/Konto/pull/7",
+      "date": "2026-12-22T23:31:10Z",
+      "ref": "#7",
+      "state": "merged"
+    },
+    {
+      "kind": "commit",
+      "title": "chore: release Konto 0.3.0",
+      "url": "https://github.com/aetosdios27/Konto/commit/f750caea65a2eb86240fafb6c9a7197c58a7dbdb",
+      "date": "2026-12-22T23:28:38Z",
+      "ref": "f750cae"
+    },
+    {
+      "kind": "pull",
+      "title": "Clear the last three security alerts",
+      "url": "https://github.com/aetosdios27/Konto/pull/6",
+      "date": "2026-12-22T23:23:28Z",
+      "ref": "#6",
+      "state": "merged"
+    },
+    {
+      "kind": "commit",
+      "title": "chore: update parse5, glob and @hono/node-server past new alerts",
+      "url": "https://github.com/aetosdios27/Konto/commit/947c617f563db2813c506441017d8f936943501e",
+      "date": "2026-12-22T23:21:09Z",
+      "ref": "947c617"
+    },
+    {
+      "kind": "pull",
+      "title": "Run the tests on GitHub and clear the security alerts",
+      "url": "https://github.com/aetosdios27/Konto/pull/5",
+      "date": "2026-12-22T23:17:25Z",
+      "ref": "#5",
+      "state": "merged"
+    },
+    {
+      "kind": "commit",
+      "title": "docs: keep zod 3 in the install command until the next release",
+      "url": "https://github.com/aetosdios27/Konto/commit/34ba758b9d0dccf26b6ebb59bf0b572e214afe32",
+      "date": "2026-12-22T23:15:15Z",
+      "ref": "34ba758"
+    },
+    {
+      "kind": "pull",
+      "title": "Fix ledger deadlock, hold commits and Studio transfers; rewrite the README",
+      "url": "https://github.com/aetosdios27/Konto/pull/4",
+      "date": "2026-12-22T23:10:13Z",
+      "ref": "#4",
+      "state": "merged"
+    },
+    {
+      "kind": "commit",
+      "title": "chore: run the tests on GitHub and update vulnerable dependencies",
+      "url": "https://github.com/aetosdios27/Konto/commit/2df06235e7a38b57e11bf8018fcf371702dfdfe1",
+      "date": "2026-12-22T23:09:52Z",
+      "ref": "2df0623"
+    }
+  ],
   "scribe": [
     {
       "kind": "pull",
@@ -310,146 +467,76 @@
   "webnotes": [
     {
       "kind": "pull",
-      "title": "feat: Improve sidebar and context menu UX",
-      "url": "https://github.com/aetosdios27/WebNotes/pull/2",
-      "date": "2026-08-19T20:21:11Z",
-      "ref": "#2",
-      "state": "closed"
+      "title": "feat(math): one formula editor that keeps what you type",
+      "url": "https://github.com/aetosdios27/WebNotes/pull/61",
+      "date": "2026-11-21T16:10:10Z",
+      "ref": "#61",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "fix(math): render note LaTeX with KaTeX trust off",
+      "url": "https://github.com/aetosdios27/WebNotes/pull/60",
+      "date": "2026-11-21T16:10:03Z",
+      "ref": "#60",
+      "state": "merged"
     },
     {
       "kind": "commit",
-      "title": "chore: untrack cli build artifacts and sync app/cli updates",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/fb5be8846a1acd40ce3fe01e519a944ad4d65981",
-      "date": "2026-04-08T10:16:44Z",
-      "ref": "fb5be88"
+      "title": "fix(math): size the source field to its lines and drop the resize grip",
+      "url": "https://github.com/aetosdios27/WebNotes/commit/ecb8d67eed82ea8cf9319394c57a8b85e4fc4015",
+      "date": "2026-11-21T15:27:43Z",
+      "ref": "ecb8d67"
     },
     {
       "kind": "commit",
-      "title": "feat: starting work on webnotes TUI",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/29eaded3c10e9e2afda89da9ae358d131f53ef8d",
-      "date": "2026-04-07T14:09:03Z",
-      "ref": "29eaded"
+      "title": "docs(math): show the searchable normal distribution command",
+      "url": "https://github.com/aetosdios27/WebNotes/commit/034426bcf52903c0ea443de338f646152f2fa0fa",
+      "date": "2026-11-21T15:19:27Z",
+      "ref": "034426b"
     },
     {
       "kind": "commit",
-      "title": "fix: removed old data.ts",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/d410cb2f832f868d8f1bd0ee49a23a3480c48e08",
-      "date": "2026-02-10T02:56:00Z",
-      "ref": "d410cb2"
+      "title": "feat(math): one formula editor that keeps what you type",
+      "url": "https://github.com/aetosdios27/WebNotes/commit/f1af60231e8f54261e20bd46e3e994857d41448d",
+      "date": "2026-11-21T15:17:59Z",
+      "ref": "f1af602"
     },
     {
       "kind": "commit",
-      "title": "fix: resolve yjsState type mismatch in VersionPreview restore callback",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/44c59ab029b789afb6d4230cceae0402045e597d",
-      "date": "2026-02-09T19:44:48Z",
-      "ref": "44c59ab"
+      "title": "fix(math): render note LaTeX with KaTeX trust off",
+      "url": "https://github.com/aetosdios27/WebNotes/commit/bb9fc22aae7ec851f8afd9329119b414fd39e737",
+      "date": "2026-11-21T14:56:48Z",
+      "ref": "bb9fc22"
     },
     {
       "kind": "commit",
-      "title": "feat: feat(core): implement stateless CRDT sync engine & zero-copy editor",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/50cc90b1bae69841b2b2605547b720a09219c5e8",
-      "date": "2026-02-09T18:53:20Z",
-      "ref": "50cc90b"
+      "title": "Merge pull request #59 from aetosdios27/feat/slash-menu-remodel",
+      "url": "https://github.com/aetosdios27/WebNotes/commit/f38defa8b97cb91d4d7280e0bf1d90f6d728765e",
+      "date": "2026-11-21T14:50:41Z",
+      "ref": "f38defa"
     },
     {
       "kind": "commit",
-      "title": "feat: changed the spinner to bloom ascii loader in the lang badge and fixed bugs",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/30395c97eb656e323751f3e4d9aad2992b311dea",
-      "date": "2026-02-05T10:38:24Z",
-      "ref": "30395c9"
+      "title": "fix(editor): anchor the slash menu to its slash and tidy its rows",
+      "url": "https://github.com/aetosdios27/WebNotes/commit/44aee1d4c78b6abb558daa929067f8069e22c298",
+      "date": "2026-11-21T14:48:57Z",
+      "ref": "44aee1d"
     },
     {
       "kind": "commit",
-      "title": "feat: made codeblocks miles better with lang auto-detection and line numbers and syntax highlighting",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/8a57344f0564c0edeacbbc18320127f297ae3819",
-      "date": "2026-02-05T06:19:41Z",
-      "ref": "8a57344"
+      "title": "feat(editor): remodel the slash menu",
+      "url": "https://github.com/aetosdios27/WebNotes/commit/e7df5636bba7550b5e4a6a3dff1e3465f5bac58c",
+      "date": "2026-11-21T14:42:30Z",
+      "ref": "e7df563"
     },
     {
-      "kind": "commit",
-      "title": "fix: massive stability overhaul + tauri sync fixes",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/33be32f9fca7d1ad677aa9e825dde364077f05e4",
-      "date": "2026-02-02T10:58:53Z",
-      "ref": "33be32f"
-    },
-    {
-      "kind": "commit",
-      "title": "refactor: made the loading screen better",
-      "url": "https://github.com/aetosdios27/WebNotes/commit/7c3f3831fe7e8f11c3e2b932d6386f6e6a94739f",
-      "date": "2026-01-29T09:45:54Z",
-      "ref": "7c3f383"
-    }
-  ],
-  "konto": [
-    {
-      "kind": "commit",
-      "title": "chore: add changeset for S++ release and harden CI workflow",
-      "url": "https://github.com/aetosdios27/Konto/commit/c7c8cb4b114983b7d313116c25beeb3b86413b04",
-      "date": "2026-05-12T13:47:21Z",
-      "ref": "c7c8cb4"
-    },
-    {
-      "kind": "commit",
-      "title": "docs: update CLI and adapter documentation for S++ features",
-      "url": "https://github.com/aetosdios27/Konto/commit/288450fe029b7aceb27dc7fa95d7ac4444f0e1d0",
-      "date": "2026-05-12T13:23:48Z",
-      "ref": "288450f"
-    },
-    {
-      "kind": "commit",
-      "title": "feat(cli): s++ tier improvements for migrate, approve, and generate commands",
-      "url": "https://github.com/aetosdios27/Konto/commit/b769a6eebf25600c5cdd4e3f71f784e4769e1811",
-      "date": "2026-05-12T13:15:46Z",
-      "ref": "b769a6e"
-    },
-    {
-      "kind": "commit",
-      "title": "feat(cli): add educational comments to quickstart code block",
-      "url": "https://github.com/aetosdios27/Konto/commit/76f3816a68ec0f50b4fc722eb97a82d217e5b7e5",
-      "date": "2026-05-12T12:58:03Z",
-      "ref": "76f3816"
-    },
-    {
-      "kind": "commit",
-      "title": "fix(cli): resolve typescript error and layout issues in generate command",
-      "url": "https://github.com/aetosdios27/Konto/commit/3f93ef1a3253235fce36063dfe8c56efa2b26a48",
-      "date": "2026-05-12T12:54:44Z",
-      "ref": "3f93ef1"
-    },
-    {
-      "kind": "commit",
-      "title": "feat(cli): enhance init command communication flow with explicit steps",
-      "url": "https://github.com/aetosdios27/Konto/commit/9d0c323eb8b57e87a1da1573d422ea09299e8419",
-      "date": "2026-05-12T12:54:05Z",
-      "ref": "9d0c323"
-    },
-    {
-      "kind": "commit",
-      "title": "feat: implement prisma and drizzle adapters and interactive cli wizard",
-      "url": "https://github.com/aetosdios27/Konto/commit/dd1cca3fc6b219191d456f98a415dde827dc1106",
-      "date": "2026-05-12T12:45:08Z",
-      "ref": "dd1cca3"
-    },
-    {
-      "kind": "commit",
-      "title": "ci: setup changesets and github actions oidc release pipeline",
-      "url": "https://github.com/aetosdios27/Konto/commit/7857a097d70dce29be38b0a6089629a945b883e2",
-      "date": "2026-05-10T10:40:40Z",
-      "ref": "7857a09"
-    },
-    {
-      "kind": "commit",
-      "title": "docs: add package-specific READMEs and bump to v0.1.1",
-      "url": "https://github.com/aetosdios27/Konto/commit/14ecef0779096106c15ca28384913aee0cf7e792",
-      "date": "2026-05-10T10:23:21Z",
-      "ref": "14ecef0"
-    },
-    {
-      "kind": "commit",
-      "title": "chore: globally rename scope from @konto to @konto-ledger",
-      "url": "https://github.com/aetosdios27/Konto/commit/ec2ec54a5e703ca6d31876658fdb1429cfba910c",
-      "date": "2026-05-10T10:17:02Z",
-      "ref": "ec2ec54"
+      "kind": "pull",
+      "title": "fix(ui): strip buttons are centred squares, marked once; long folder names truncate",
+      "url": "https://github.com/aetosdios27/WebNotes/pull/58",
+      "date": "2026-11-16T23:27:36Z",
+      "ref": "#58",
+      "state": "merged"
     }
   ]
 }
