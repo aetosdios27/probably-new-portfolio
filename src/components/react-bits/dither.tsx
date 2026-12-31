@@ -74,7 +74,7 @@ const MODES: Record<string, number> = {
   omega: 8
 };
 
-// The Ω of kiban-omega's logo as a threshold tile. The crown lights first and the feet last, all
+// The Ω of Kiban's logo as a threshold tile. The crown lights first and the feet last, all
 // within a narrow band, so a rising field shows whole letters rather than rows of dashes. The hollow
 // stays dark longest and the letter still reads when full. 1 is first and 9 last among the letter's
 // own cells; `.` is the ground and `o` the hollow.

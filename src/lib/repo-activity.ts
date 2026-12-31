@@ -1,4 +1,5 @@
 import snapshot from "@/content/repo-activity-snapshot.json";
+import { repoPath } from "@/data/projects.config";
 
 export type ActivityItem = {
   kind: "commit" | "pull";
@@ -13,7 +14,6 @@ export type ActivityItem = {
 type RawCommit = { sha: string; html_url: string; commit: { message: string; author: { date: string } | null; committer: { date: string } | null } };
 type RawPull = { number: number; title: string; html_url: string; state: "open" | "closed"; merged_at: string | null; closed_at: string | null; created_at: string };
 
-const OWNER = "aetosdios27";
 const LIMIT = 10;
 
 export function mergeActivity(commits: RawCommit[], pulls: RawPull[], limit = LIMIT): ActivityItem[] {
@@ -49,8 +49,8 @@ export async function fetchRepoActivity(slug: string): Promise<ActivityItem[]> {
     signal: AbortSignal.timeout(5000),
   };
   const [commitsResponse, pullsResponse] = await Promise.all([
-    fetch(`https://api.github.com/repos/${OWNER}/${slug}/commits?per_page=20`, init),
-    fetch(`https://api.github.com/repos/${OWNER}/${slug}/pulls?state=all&sort=updated&direction=desc&per_page=20`, init),
+    fetch(`https://api.github.com/repos/${repoPath(slug)}/commits?per_page=20`, init),
+    fetch(`https://api.github.com/repos/${repoPath(slug)}/pulls?state=all&sort=updated&direction=desc&per_page=20`, init),
   ]);
   if (!commitsResponse.ok || !pullsResponse.ok) throw new Error(`GitHub activity for ${slug}: ${commitsResponse.status}/${pullsResponse.status}`);
   return mergeActivity(await commitsResponse.json(), await pullsResponse.json());

@@ -1,5 +1,5 @@
 import snapshot from '@/data/projects.generated.json';
-import { projectsConfig } from '@/data/projects.config';
+import { projectsConfig, repoPath } from '@/data/projects.config';
 import type { Project, Provenance, RenderedProject } from './types';
 
 export function getProjects(): RenderedProject[] {
@@ -17,8 +17,7 @@ export function getProjects(): RenderedProject[] {
 export function getSelectedProjects() { return getProjects().filter(project => isSelected(project.slug)); }
 export function getProject(slug: string) { return getProjects().find(project => project.slug === slug); }
 
-const OWNER = 'aetosdios27';
-export function repoUrl(slug: string) { return `https://github.com/${OWNER}/${slug}`; }
+export function repoUrl(slug: string) { return `https://github.com/${repoPath(slug)}`; }
 export function isSelected(slug: string) { return projectsConfig.selected.includes(slug); }
 export function siteUrl(project: Pick<Project, 'slug' | 'homepage'>) { return projectsConfig.sites[project.slug] ?? project.homepage ?? null; }
 export function packagesOf(slug: string) { return projectsConfig.packages[slug] ?? []; }

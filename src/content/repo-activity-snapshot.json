@@ -1,163 +1,81 @@
 {
-  "kiban-omega": [
-    {
-      "kind": "commit",
-      "title": "Release v0.3.0",
-      "url": "https://github.com/aetosdios27/kiban-omega/commit/01313031519a50301d3fec6eb1776f0b4bf8d372",
-      "date": "2026-12-27T03:02:38Z",
-      "ref": "0131303"
-    },
-    {
-      "kind": "pull",
-      "title": "Search 5x faster, confirm writes without a sync, and run in little RAM",
-      "url": "https://github.com/aetosdios27/kiban-omega/pull/25",
-      "date": "2026-12-27T02:43:21Z",
-      "ref": "#25",
-      "state": "merged"
-    },
-    {
-      "kind": "pull",
-      "title": "Find the right project when one agent remembers several",
-      "url": "https://github.com/aetosdios27/kiban-omega/pull/24",
-      "date": "2026-12-27T01:33:29Z",
-      "ref": "#24",
-      "state": "merged"
-    },
-    {
-      "kind": "pull",
-      "title": "Search for what changed in memory, not just what is true",
-      "url": "https://github.com/aetosdios27/kiban-omega/pull/23",
-      "date": "2026-12-27T00:18:32Z",
-      "ref": "#23",
-      "state": "merged"
-    },
-    {
-      "kind": "pull",
-      "title": "Benchmark eight shared memory sessions and cross-provider handoffs",
-      "url": "https://github.com/aetosdios27/kiban-omega/pull/22",
-      "date": "2026-12-27T00:13:29Z",
-      "ref": "#22",
-      "state": "merged"
-    },
-    {
-      "kind": "pull",
-      "title": "Find deep hyperbolic memories through the database, C and Python, also after a reopen",
-      "url": "https://github.com/aetosdios27/kiban-omega/pull/21",
-      "date": "2026-12-27T00:04:20Z",
-      "ref": "#21",
-      "state": "merged"
-    },
-    {
-      "kind": "pull",
-      "title": "Find deep hyperbolic memories through the database, C and Python, also after a reopen",
-      "url": "https://github.com/aetosdios27/kiban-omega/pull/20",
-      "date": "2026-12-26T23:54:24Z",
-      "ref": "#20",
-      "state": "closed"
-    },
-    {
-      "kind": "pull",
-      "title": "Find deep hyperbolic neighbours that 2-bit codes miss, and up to 60x faster",
-      "url": "https://github.com/aetosdios27/kiban-omega/pull/19",
-      "date": "2026-12-26T23:54:21Z",
-      "ref": "#19",
-      "state": "merged"
-    },
-    {
-      "kind": "pull",
-      "title": "docs: update README and user-facing docs for v0.2.0",
-      "url": "https://github.com/aetosdios27/kiban-omega/pull/18",
-      "date": "2026-12-25T16:54:50Z",
-      "ref": "#18",
-      "state": "merged"
-    },
-    {
-      "kind": "commit",
-      "title": "Release v0.2.0",
-      "url": "https://github.com/aetosdios27/kiban-omega/commit/9a1e22752d575f65cc9529443fc5404c0cfb683d",
-      "date": "2026-12-25T16:30:42Z",
-      "ref": "9a1e227"
-    }
-  ],
   "kiban": [
     {
       "kind": "pull",
-      "title": "chore(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31",
-      "url": "https://github.com/aetosdios27/kiban/pull/37",
-      "date": "2026-12-11T23:23:38Z",
-      "ref": "#37",
-      "state": "open"
+      "title": "test: cut the power on the reference MCP memory server",
+      "url": "https://github.com/kibansystems/kiban/pull/39",
+      "date": "2026-12-31T15:26:39Z",
+      "ref": "#39",
+      "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Benchmark Kiban against tuned libmdbx (LMDB control) on agent-memory workloads",
-      "url": "https://github.com/aetosdios27/kiban/pull/36",
-      "date": "2026-11-22T18:40:32Z",
+      "title": "chore: link to the repository at its new address",
+      "url": "https://github.com/kibansystems/kiban/pull/38",
+      "date": "2026-12-31T15:05:52Z",
+      "ref": "#38",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "fix: leave out of a plain search what has ended, and date every result",
+      "url": "https://github.com/kibansystems/kiban/pull/37",
+      "date": "2026-12-31T14:12:57Z",
+      "ref": "#37",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "test: cut the power on memories and on the MCP server",
+      "url": "https://github.com/kibansystems/kiban/pull/36",
+      "date": "2026-12-31T13:53:20Z",
       "ref": "#36",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Benchmark Kiban against tuned fjall (LMDB control) on agent-memory workloads",
-      "url": "https://github.com/aetosdios27/kiban/pull/35",
-      "date": "2026-11-22T18:32:44Z",
-      "ref": "#35",
-      "state": "merged"
-    },
-    {
-      "kind": "pull",
-      "title": "Benchmark Kiban against tuned redb (LMDB control) on agent-memory workloads",
-      "url": "https://github.com/aetosdios27/kiban/pull/34",
-      "date": "2026-11-22T18:25:44Z",
+      "title": "fix: leave no half memory behind after a crash",
+      "url": "https://github.com/kibansystems/kiban/pull/34",
+      "date": "2026-12-31T13:52:55Z",
       "ref": "#34",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "Measure RocksDB with index and filters outside the block cache",
-      "url": "https://github.com/aetosdios27/kiban/pull/32",
-      "date": "2026-11-22T18:22:27Z",
-      "ref": "#32",
+      "title": "docs: open the README with agent memory, then the key-value store",
+      "url": "https://github.com/kibansystems/kiban/pull/35",
+      "date": "2026-12-31T13:45:56Z",
+      "ref": "#35",
       "state": "merged"
     },
     {
       "kind": "pull",
-      "title": "chore(deps): bump loom from 0.7.2 to 0.7.3",
-      "url": "https://github.com/aetosdios27/kiban/pull/33",
-      "date": "2026-11-13T23:24:53Z",
+      "title": "feat: v0.5.0 Agent-UX Overhaul — scoped fact_key, trust guard, abstention, brief, MCP repo overlay",
+      "url": "https://github.com/kibansystems/kiban/pull/33",
+      "date": "2026-12-29T22:25:09Z",
       "ref": "#33",
-      "state": "open"
-    },
-    {
-      "kind": "pull",
-      "title": "Record the crash sweeps and three group-commit bugs in site claims",
-      "url": "https://github.com/aetosdios27/kiban/pull/31",
-      "date": "2026-11-02T02:39:25Z",
-      "ref": "#31",
       "state": "merged"
     },
     {
-      "kind": "pull",
-      "title": "chore(deps): bump actions/upload-artifact from 4.6.2 to 7.0.2",
-      "url": "https://github.com/aetosdios27/kiban/pull/2",
-      "date": "2026-11-01T16:23:33Z",
-      "ref": "#2",
-      "state": "merged"
+      "kind": "commit",
+      "title": "Release v0.4.1: halftone Omega CLI header + dogfooded .kiban/mem",
+      "url": "https://github.com/kibansystems/kiban/commit/e0977b89a4643cdb16d489bae3ad190340c4f376",
+      "date": "2026-12-29T21:03:36Z",
+      "ref": "e0977b8"
+    },
+    {
+      "kind": "commit",
+      "title": "Release v0.4.0",
+      "url": "https://github.com/kibansystems/kiban/commit/75a69a6f683e9f5a9c8ed423668ba2659a3c2cdd",
+      "date": "2026-12-29T20:45:07Z",
+      "ref": "75a69a6"
     },
     {
       "kind": "pull",
-      "title": "Report a group-commit leader panic as CommitAmbiguous",
-      "url": "https://github.com/aetosdios27/kiban/pull/30",
-      "date": "2026-11-01T10:08:20Z",
-      "ref": "#30",
-      "state": "merged"
-    },
-    {
-      "kind": "pull",
-      "title": "chore(deps): bump Swatinem/rust-cache from 2.9.2 to 2.9.3",
-      "url": "https://github.com/aetosdios27/kiban/pull/26",
-      "date": "2026-11-01T09:39:08Z",
-      "ref": "#26",
+      "title": "feat: P0.1 Rust flock + unified abuse-proof CLI + P0.2 Git-native shared brain",
+      "url": "https://github.com/kibansystems/kiban/pull/32",
+      "date": "2026-12-29T20:40:43Z",
+      "ref": "#32",
       "state": "merged"
     }
   ],
@@ -380,6 +298,88 @@
       "url": "https://github.com/aetosdios27/Konto/commit/2df06235e7a38b57e11bf8018fcf371702dfdfe1",
       "date": "2026-12-22T23:09:52Z",
       "ref": "2df0623"
+    }
+  ],
+  "kiban-v1": [
+    {
+      "kind": "pull",
+      "title": "docs: mark this as Kiban v1 and point to the current engine",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/38",
+      "date": "2026-12-31T13:52:59Z",
+      "ref": "#38",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "chore(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/37",
+      "date": "2026-12-11T23:23:38Z",
+      "ref": "#37",
+      "state": "open"
+    },
+    {
+      "kind": "pull",
+      "title": "Benchmark Kiban against tuned libmdbx (LMDB control) on agent-memory workloads",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/36",
+      "date": "2026-11-22T18:40:32Z",
+      "ref": "#36",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "Benchmark Kiban against tuned fjall (LMDB control) on agent-memory workloads",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/35",
+      "date": "2026-11-22T18:32:44Z",
+      "ref": "#35",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "Benchmark Kiban against tuned redb (LMDB control) on agent-memory workloads",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/34",
+      "date": "2026-11-22T18:25:44Z",
+      "ref": "#34",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "Measure RocksDB with index and filters outside the block cache",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/32",
+      "date": "2026-11-22T18:22:27Z",
+      "ref": "#32",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "chore(deps): bump loom from 0.7.2 to 0.7.3",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/33",
+      "date": "2026-11-13T23:24:53Z",
+      "ref": "#33",
+      "state": "open"
+    },
+    {
+      "kind": "pull",
+      "title": "Record the crash sweeps and three group-commit bugs in site claims",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/31",
+      "date": "2026-11-02T02:39:25Z",
+      "ref": "#31",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "chore(deps): bump actions/upload-artifact from 4.6.2 to 7.0.2",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/2",
+      "date": "2026-11-01T16:23:33Z",
+      "ref": "#2",
+      "state": "merged"
+    },
+    {
+      "kind": "pull",
+      "title": "Report a group-commit leader panic as CommitAmbiguous",
+      "url": "https://github.com/aetosdios27/kiban-v1/pull/30",
+      "date": "2026-11-01T10:08:20Z",
+      "ref": "#30",
+      "state": "merged"
     }
   ],
   "scribe": [

@@ -4,80 +4,44 @@ import type { Project } from '@/lib/playground/types';
 // it at full strength: every number is checked against the project's repository, so none needs an apology.
 // Two to four paragraphs of two or three lines. Conditions and rivals go in `benchmarks`, one per row.
 const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
-  'kiban-omega': {
+  kiban: {
     languages: ['Rust', 'Python', 'C'],
     about: [
-      'Microsoft built a database called FASTER. This one is faster: 259 million ops/s synced to disk every 5 ms—double FASTER’s in-memory rate and 3.4× faster when both checkpoint. The lock-free epoch engine underneath ships standalone as kiban-pocket at 317M ops/s in-memory (2.5× FASTER), driven by AVX2/AVX-512 SIMD kernels.',
-      'Durability runs through a multi-lane WAL with GF(2⁸) torn-sector parity healing and homomorphic LtHash checks across flushes and compactions. Over 11,000 VM power-cut and torn-write tests lost zero confirmed writes, and mixed workloads 4× larger than RAM run 1.4–1.5× faster than tuned RocksDB.',
-      'For AI agents, it replaces a vector DB, BM25 index, entity graph, and bitemporal time-travel log inside the agent’s own process—with C/Python bindings and one-command MCP. Its 2-bit hybrid search hits 0.55 ms across 100K memories under eight workers (down to 88 MiB RAM) and beats exact f32 vector search and hybrid RAG on Salesforce HERB and LongMemEval-format.',
-      'Deep in hyperbolic space (radii 2–12), where global 2-bit quantization drops to 9–13% recall on clustered data, its MobiusConeIndex applies per-cluster Lorentz boosts to reach 99.9–100% recall@10 in 7.5–8.1 µs—56–63× faster.',
+      "Agents forget you every day. Kiban is the storage that fixes it. It is one Rust library inside the agent's own process, with no server and no cloud.",
+      "It has been through more than 11,000 simulated power cuts and hasn't lost one confirmed write. Delete a memory for good and its text is gone. The tests search every byte of every file for it.",
+      "On HERB, Salesforce's test of search over workplace documents, its first 20 results held 52.2% of what the answers needed. Vector search alone found 40.5%.",
     ],
     benchmarks: [
       {
-        label: 'Durable KV throughput',
-        conditions: '16 threads, 95% reads, 8B values, 5 ms sync',
-        result: '259M ops/s',
-        versus: 'FASTER 75M',
-        baseline: null, delta: null, source: 'README.md, In memory',
-      },
-      {
-        label: 'kiban-pocket (in-memory)',
-        conditions: '16 threads, 95% reads, 8B values',
-        result: '317M ops/s',
-        versus: 'FASTER 128M',
-        baseline: null, delta: null, source: 'README.md, In memory, nothing saved',
-      },
-      {
-        label: 'Larger-than-RAM mixed',
-        conditions: '4.3 GB in 1 GB RAM, 50% writes',
-        result: '292K ops/s',
-        versus: 'RocksDB 214K',
-        baseline: null, delta: null, source: 'README.md, Larger than memory',
-      },
-      {
-        label: 'Power-cut durability',
-        conditions: '11,000+ VM power-cut & torn-write tests',
-        result: '0 lost',
+        label: 'Confirmed writes lost',
+        conditions: '11,000+ simulated power cuts',
+        result: '0',
         baseline: null, delta: null, source: 'README.md, Durability',
       },
       {
-        label: 'MobiusConeIndex recall@10',
-        conditions: '100K×128 clustered, radii 2–12',
-        result: '99.9–100%',
-        versus: '2-bit 9–13%',
-        baseline: null, delta: null, source: 'BENCHMARKS.md, Hyperbolic Search in Local Frames',
-      },
-      {
-        label: 'MobiusConeIndex latency',
-        conditions: '100K×128 clustered vs global 2-bit',
-        result: '7.5–8.1 µs',
-        versus: '443–485 µs',
-        baseline: null, delta: null, source: 'BENCHMARKS.md, Hyperbolic Search in Local Frames',
-      },
-      {
-        label: 'Hybrid search (100K memories)',
-        conditions: '8 concurrent workers, median',
-        result: '0.55 ms',
-        versus: 'SQLite 78 ms',
-        baseline: null, delta: null, source: 'BENCHMARKS.md, One store shared by eight workers',
-      },
-      {
-        label: 'Salesforce HERB (top-20)',
-        conditions: '24 held-out products, 38.6K artifacts',
+        label: 'Salesforce HERB, top 20',
+        conditions: '24 held out products',
         result: '52.2%',
-        versus: 'hybrid 49.3%',
+        versus: 'vectors + BM25 49.3%',
         baseline: null, delta: null, source: 'README.md, How it compares',
       },
       {
-        label: 'LongMemEval-format (Macro@5)',
-        conditions: '100 queries, nomic-embed-text, 1.39 MiB',
-        result: '89%',
-        versus: 'exact f32 72%',
-        baseline: null, delta: null, source: 'BENCHMARKS.md, V4, nomic-embed-text, Macro@5',
+        label: 'LongMemEval-S search',
+        conditions: '500 questions, words only, median',
+        result: '0.20 ms',
+        versus: 'SQLite 0.43 ms',
+        baseline: null, delta: null, source: 'README.md, How it compares',
+      },
+      {
+        label: 'Data larger than memory',
+        conditions: '4.3 GB in 1 GB RAM, 50% writes',
+        result: '292K ops/s',
+        versus: 'tuned RocksDB 214K',
+        baseline: null, delta: null, source: 'README.md, Larger than memory',
       },
     ],
   },
-  kiban: {
+  'kiban-v1': {
     languages: ['Rust'],
     about: [
       'Written from first principles with zero dependencies, and it beats the engines people reach for. A cached point read takes 1.09 µs: 2.6 times as fast as a tuned RocksDB, 1.9 times as fast as SQLite, and ahead of LMDB.',
@@ -135,9 +99,17 @@ const fieldOverrides: Record<string, Partial<Omit<Project, 'slug'>>> = {
   },
 };
 
+// Repositories outside github.com/aetosdios27. A project not named here lives at aetosdios27/<slug>.
+const repos: Record<string, string> = {
+  kiban: 'kibansystems/kiban',
+};
+/** The `owner/repo` behind a slug, for GitHub URLs and API paths. */
+export function repoPath(slug: string) { return repos[slug] ?? `aetosdios27/${slug}`; }
+
 // Explicit editorial ranking; unlisted qualifying projects follow by stars,
 // then pushed_at. Only these settings control the published shortlist.
 export const projectsConfig: {
+  repos: Record<string, string>;
   order: string[];
   selected: string[];
   sites: Record<string, string>;
@@ -150,22 +122,23 @@ export const projectsConfig: {
   displayNames: Record<string, string>;
   overrides: Record<string, Partial<Omit<Project, 'slug'>>>;
 } = {
-  order: ['kiban-omega', 'kiban', 'kurogane', 'styx', 'konto', 'scribe', 'webnotes', 'iris', 'shiden', 'axiom-core', 'folio'],
+  repos,
+  order: ['kiban', 'kurogane', 'styx', 'konto', 'kiban-v1', 'scribe', 'webnotes', 'iris', 'shiden', 'axiom-core', 'folio'],
   // The expanded group on the Playground index, and the projects that show a GitHub activity list.
-  selected: ['kiban-omega', 'kiban', 'kurogane', 'styx', 'konto', 'scribe', 'webnotes'],
+  selected: ['kiban', 'kurogane', 'styx', 'konto', 'kiban-v1', 'scribe', 'webnotes'],
   // Deployed sites, found through each repo's homepage field or its separate website repo.
   sites: {
-    'kiban-omega': 'https://kiban-omega.vercel.app',
-    kiban: 'https://kiban-website.vercel.app',
+    kiban: 'https://kiban.systems',
+    'kiban-v1': 'https://kiban-website.vercel.app',
     scribe: 'https://scribeit.dev',
     webnotes: 'https://web-notes-lyart.vercel.app',
   },
-  // Published packages, shown beside the GitHub link.
+  // Published packages, shown beside the GitHub link. Kiban's crates keep their older names.
   packages: {
-    'kiban-omega': [
+    kiban: [
       { label: 'crates.io', url: 'https://crates.io/crates/kiban-omega' },
       { label: 'PyPI', url: 'https://pypi.org/project/kiban-omega/' },
-      { label: 'kiban-pocket', url: 'https://crates.io/crates/kiban-pocket' },
+      { label: 'hot tier', url: 'https://crates.io/crates/kiban-pocket' },
     ],
     konto: [{ label: 'npm', url: 'https://www.npmjs.com/package/@konto-ledger/core' }],
   },
@@ -182,11 +155,11 @@ export const projectsConfig: {
     'susano',
     'raijin',
   ],
-  forceInclude: ['kiban-omega', 'kiban', 'kurogane', 'styx', 'konto', 'scribe', 'webnotes', 'iris', 'shiden'],
+  forceInclude: ['kiban', 'kurogane', 'styx', 'konto', 'kiban-v1', 'scribe', 'webnotes', 'iris', 'shiden'],
   excludePatterns: [/clone$/i, /notes/i, /landing-page/i, /-site$/i, /portfolio/i, /solution/i, /cohort/i, /^cp-/i, /^learning-/i, /logs?$/i],
   descriptors: {
-    'kiban-omega': '259M ops/s durable KV (5 ms disk sync) and an embedded cognitive memory engine for AI agents in Rust.',
-    kiban: 'An embedded LSM-tree storage engine, written from first principles in Rust. Cached reads run 2.6× faster than a tuned RocksDB.',
+    kiban: 'Storage for agents. An embedded engine in Rust for everything an agent has to remember.',
+    'kiban-v1': 'The first Kiban, an embedded LSM-tree storage engine written from first principles in Rust. Cached reads run 2.6× faster than a tuned RocksDB.',
     kurogane: 'Raft consensus written from scratch in Rust, hardened in a deterministic simulator and audited end to end against the paper.',
     styx: 'A BitTorrent client written from scratch in Rust, from the wire protocol to the desktop app.',
     konto: 'A double-entry ledger that lives inside PostgreSQL. If the books do not balance, they do not commit.',
@@ -194,7 +167,7 @@ export const projectsConfig: {
     iris: 'A Linux image viewer in Rust on GTK4/libadwaita, with a Vulkan renderer, RAW support, and ICC-aware color conversion.',
   },
   displayNames: {
-    'kiban-omega': 'kiban-omega',
+    'kiban-v1': 'Kiban v1',
     'axiom-core': 'Axiom',
   },
   // Deep-dive fields can still be overridden individually.

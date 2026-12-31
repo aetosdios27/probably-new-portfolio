@@ -13,8 +13,7 @@ export const identity = {
 // Editorial order, not a release timeline. Year metadata deliberately avoids
 // implying exact completion dates. Keep this shortlist at four max.
 export const highlightProjects = [
-  { name: "kiban-omega", href: "https://github.com/aetosdios27/kiban-omega", year: "2026", context: "259M ops/s durable KV (3.4× checkpointed FASTER) and an embedded cognitive memory engine for AI agents in Rust." },
-  { name: "Kiban", href: "https://github.com/aetosdios27/kiban", year: "2026", context: "A storage engine written from first principles in Rust. Cached reads are 2.6× faster than a tuned RocksDB." },
+  { name: "Kiban", href: "https://kiban.systems", year: "2026", context: "Storage for agents. An embedded engine in Rust. More than 11,000 simulated power cuts, and it hasn't lost one confirmed write." },
   { name: "Kurogane", href: "https://github.com/aetosdios27/kurogane", year: "2026", context: "A from-scratch Raft implementation with deterministic simulation, persistence, snapshots, joint consensus, and a real networked runtime." },
   { name: "Styx", href: "https://github.com/aetosdios27/Styx", year: "2026", context: "A from-scratch BitTorrent client implementing the protocol stack in Rust." },
 ] as const;

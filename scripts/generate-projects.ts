@@ -11,7 +11,7 @@ async function api(path: string, optional = false) {
   if (!response.ok) throw new Error(`GitHub ${path}: ${response.status}. Snapshot not replaced.`);
   return response.json();
 }
-type Repo = { name: string; description: string | null; homepage: string | null; fork: boolean; archived: boolean; stargazers_count: number; pushed_at: string; default_branch: string };
+type Repo = { name: string; full_name: string; description: string | null; homepage: string | null; fork: boolean; archived: boolean; stargazers_count: number; pushed_at: string; default_branch: string };
 type Source = Pick<Project, 'slug' | 'pushed_at' | 'readme' | 'languages'> & { readme_path?: string };
 
 export function usableDescriptor(text: string): boolean {
@@ -61,6 +61,8 @@ async function main() {
     repos.push(...batch);
     if (batch.length < 100) break;
   }
+  // Projects that live in another account, fetched one by one.
+  for (const path of Object.values(projectsConfig.repos)) repos.push(await api(`repos/${path}`));
   await mkdir('public/playground', { recursive: true });
   const projects: Project[] = [];
   const sources: Source[] = [];
@@ -77,7 +79,7 @@ async function main() {
         : forced ? null : repo.fork ? 'fork' : repo.archived ? 'archived'
         : slug === USER ? 'profile config' : pattern ? `pattern ${pattern}` : null;
       if (rejection) { audit.push({ repo: repo.name, included: false, reason: rejection }); continue; }
-      const path = `repos/${USER}/${encodeURIComponent(repo.name)}`;
+      const path = `repos/${repo.full_name}`;
       const previous = cached.find(project => project.slug === repo.name.toLowerCase() && project.pushed_at === repo.pushed_at);
       const [readmeData, languageData] = previous ? [null, null] : await Promise.all([api(`${path}/readme`, true), api(`${path}/languages`)]);
       const readme = previous?.readme ?? (readmeData ? Buffer.from(readmeData.content, 'base64').toString('utf8') : '');
@@ -98,7 +100,7 @@ async function main() {
         } catch { /* An unverified demo is omitted, never invented. */ }
       }
       let image: string | null = null;
-      const rawBase = `https://raw.githubusercontent.com/${USER}/${repo.name}/${repo.default_branch}/${readmePath}`;
+      const rawBase = `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/${readmePath}`;
       for (const url of screenshotUrls(readme, rawBase)) {
         try {
           const response = await fetch(url, { signal: AbortSignal.timeout(15000) });

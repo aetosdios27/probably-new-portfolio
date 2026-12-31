@@ -14,7 +14,7 @@ const CHROMA = token("accent-light-c");
 
 const themes = {
   ...PAGE_DITHERS,
-  ...Object.fromEntries(["kiban-omega", "kiban", "kurogane", "styx", "konto", "scribe", "webnotes", "some-other-repo"].map((slug) => [slug, projectDither(slug)])),
+  ...Object.fromEntries(["kiban", "kurogane", "styx", "konto", "kiban-v1", "scribe", "webnotes", "some-other-repo"].map((slug) => [slug, projectDither(slug)])),
 };
 // Every accent source: page and project themes, plus the six seasonal hues the homepage cycles through.
 const sources = { ...Object.fromEntries(Object.entries(themes).map(([name, theme]) => [name, theme.text])), ...Object.fromEntries(ACCENT_COLORS.map((color) => [`season ${color}`, color])) };

@@ -28,14 +28,14 @@ export const PAGE_DITHERS = {
   dispatches: { ...BASE, mode: "bayer2", color: CYAN, text: CYAN, speed: 0.02 },
 } satisfies Record<string, DitherTheme>;
 
-// Pattern and hue follow each project's own site where it has one: Kiban's yellow
+// Pattern and hue follow each project's own site where it has one: Kiban v1's yellow
 // and its levelled ASCII pyramid, Scribe's electric blue and halftone globe, WebNotes'
-// slate app. kiban-omega's logo is a halftone Ω in signal orange, so its field is set in
+// slate app. Kiban's logo is a halftone Ω in signal orange, so its field is set in
 // small ones. Konto has no site, so it takes a ledger grid in green. Styx and Kurogane
 // have none either and use palette hues. Anything else falls back to a hashed accent.
 const PROJECT_DITHERS: Record<string, Partial<DitherTheme>> = {
-  "kiban-omega": { mode: "omega", color: "#ff4719", ink: "#c8430f", text: "#f7966b", frequency: 2.4 },
-  kiban: { mode: "lines", color: "#f5d547", frequency: 2.2 },
+  kiban: { mode: "omega", color: "#ff4719", ink: "#c8430f", text: "#f7966b", frequency: 2.4 },
+  "kiban-v1": { mode: "lines", color: "#f5d547", frequency: 2.2 },
   kurogane: { mode: "bayer", color: APRICOT, mouseEffect: "ripple" },
   styx: { mode: "bayer", color: CYAN, frequency: 4.5, speed: 0.07 },
   scribe: { mode: "halftone", color: "#4f6bff", text: "#8aa0ff" },
